@@ -18,7 +18,7 @@ export function Lobby({ roomName, link, players, me, onStart }: Props) {
   return (
     <section className="flex flex-col gap-8">
       {roomName && <h2 className="font-heading text-[2rem] font-bold">{roomName}</h2>}
-      <InviteLink url={link} title={roomName || 'Q Games'} />
+      <InviteLink url={link} title={roomName || t('appName')} />
       <PlayerList players={players} me={me} />
       <div className="flex flex-col items-start gap-2">
         <StoneButton tone="attention" disabled={players.length < 2} onClick={onStart}>{t('start')}</StoneButton>

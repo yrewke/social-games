@@ -3,4 +3,8 @@ Brand assets are not covered by this licence. The IREWAK name, logo
 and may not be reused to represent another product. Forks should replace them
 with their own identity.
 
-The Somar typefaces by Baianat are not included in this repository.
+The Somar Sans and Somar Rounded typefaces (src/styles/fonts/web/) are by
+Baianat and are published free for personal and commercial use:
+https://www.behance.net/gallery/113169369/Somar-Sans-Typeface
+https://www.behance.net/gallery/134765033/Somar-Rounded-Typeface
+They keep their own terms and are not covered by the MIT licence.

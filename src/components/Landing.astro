@@ -9,12 +9,14 @@ const { lang } = Astro.props;
 
 const copy = {
   ar: {
+    name: 'ألعاب اجتماعية',
     lead: 'لعبة أسئلة للأصدقاء. يقلب كل لاعب بطاقة في دوره، ويتحاور الجميع.',
     create: 'أنشئ غرفة',
     onePhone: 'العب على هاتف واحد',
     other: { label: 'English', href: '/en/' },
   },
   en: {
+    name: 'Social Games',
     lead: 'A question game for friends. Each player turns a card on their turn, and everyone talks.',
     create: 'Create room',
     onePhone: 'Play on one phone',
@@ -25,7 +27,7 @@ const copy = {
 
 <main class="irewak-shell irewak-section irewak-stack">
   <a href={copy.other.href} hreflang={lang === 'ar' ? 'en' : 'ar'} class="self-end text-sm">{copy.other.label}</a>
-  <h1>Q Games</h1>
+  <h1>{copy.name}</h1>
   <p>{copy.lead}</p>
   <div class="irewak-cluster">
     <a href="/room/" class="irewak-action irewak-action--horizontal irewak-action--attention">{copy.create}</a>

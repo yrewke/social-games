@@ -11,7 +11,3 @@ firebase-debug.*.log
 *-debug.*.log
 .claude/settings.local.json
 
-# Somar font files stay out of the public repo: Baianat publishes them free to
-# use, but the terms do not clearly allow redistribution. Copy them locally
-# into src/styles/fonts/web/ (see src/styles/irewak/fonts.css for file names).
-src/styles/fonts/web/

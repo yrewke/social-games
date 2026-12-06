@@ -3,7 +3,7 @@ import type { Lang } from '../game/engine';
 // Every UI string, keyed once. Add a key here and both languages must follow,
 // which TypeScript enforces through `satisfies`.
 const en = {
-  appName: 'Q Games',
+  appName: 'Social Games',
   switchLang: 'العربية',
   playerName: 'Player name',
   add: 'Add',
@@ -50,7 +50,7 @@ const en = {
 };
 
 const ar = {
-  appName: 'Q Games',
+  appName: 'ألعاب اجتماعية',
   switchLang: 'English',
   playerName: 'اسم اللاعب',
   add: 'أضف',
