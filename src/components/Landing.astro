@@ -1,0 +1,34 @@
+---
+// One landing, two languages. Each language is its own static page so search
+// engines index both; copy lives here, not in the React islands.
+interface Props {
+  lang: 'ar' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  ar: {
+    lead: 'لعبة أسئلة للأصدقاء. يقلب كل لاعب بطاقة في دوره، ويتحاور الجميع.',
+    create: 'أنشئ غرفة',
+    onePhone: 'العب على هاتف واحد',
+    other: { label: 'English', href: '/en/' },
+  },
+  en: {
+    lead: 'A question game for friends. Each player turns a card on their turn, and everyone talks.',
+    create: 'Create room',
+    onePhone: 'Play on one phone',
+    other: { label: 'العربية', href: '/' },
+  },
+}[lang];
+---
+
+<main class="irewak-shell irewak-section irewak-stack">
+  <a href={copy.other.href} hreflang={lang === 'ar' ? 'en' : 'ar'} class="self-end text-sm">{copy.other.label}</a>
+  <h1>Q Games</h1>
+  <p>{copy.lead}</p>
+  <div class="irewak-cluster">
+    <a href="/room/" class="irewak-action irewak-action--horizontal irewak-action--attention">{copy.create}</a>
+    <a href="/play/">{copy.onePhone}</a>
+  </div>
+</main>

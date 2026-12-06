@@ -1,0 +1,307 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--irewak-color-surface);
+  color: var(--irewak-color-ink);
+  font-family: var(--irewak-font-text);
+  line-height: var(--irewak-leading-latin);
+  text-rendering: optimizeLegibility;
+  /* Only the approved Somar weights exist: a browser-made bold or slant is
+     a defect. */
+  font-synthesis: none;
+}
+
+body {
+  min-block-size: 100vh;
+  margin: 0;
+  background: var(--irewak-color-surface);
+  color: var(--irewak-color-ink);
+  transition:
+    background-color var(--irewak-motion-standard) var(--irewak-ease),
+    color var(--irewak-motion-standard) var(--irewak-ease);
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+h1,
+h2,
+h3 {
+  max-inline-size: var(--irewak-measure);
+  margin-block: 0;
+  line-height: var(--irewak-leading-heading);
+}
+
+h1:lang(ar),
+h2:lang(ar),
+h3:lang(ar) {
+  line-height: var(--irewak-leading-heading-arabic);
+}
+
+/* Face and weight follow computed size: 16-24px Rounded Regular, 25-39px
+   Sharp Bold, 40px and up Sharp Black. `h1` never computes below 40px.
+   `h2` (5vw) reaches 40px at an 800px viewport, and `h3` (3vw) reaches 25px
+   at about 833px. */
+h1 {
+  font-family: var(--irewak-font-display);
+  font-size: var(--irewak-font-size-h1);
+  font-weight: var(--irewak-weight-display);
+}
+
+h2 {
+  font-family: var(--irewak-font-heading);
+  font-size: var(--irewak-font-size-h2);
+  font-weight: var(--irewak-weight-heading);
+}
+
+h3 {
+  font-family: var(--irewak-font-text);
+  font-size: var(--irewak-font-size-h3);
+  font-weight: var(--irewak-weight-text);
+}
+
+@media (min-width: 50rem) {
+  h2 {
+    font-family: var(--irewak-font-display);
+    font-weight: var(--irewak-weight-display);
+  }
+}
+
+@media (min-width: 52.0834rem) {
+  h3 {
+    font-family: var(--irewak-font-heading);
+    font-weight: var(--irewak-weight-heading);
+  }
+}
+
+p {
+  max-inline-size: var(--irewak-measure-latin);
+  margin-block: 0;
+}
+
+/* Rhythm as a multiple of line-height, so it holds at any reading size. */
+p + p {
+  margin-block-start: calc(var(--irewak-paragraph-gap) * var(--irewak-leading-latin) * 1em);
+}
+
+[dir="rtl"] {
+  letter-spacing: 0;
+  text-align: start;
+}
+
+/* Language, not direction, governs Arabic reading rhythm. Arabic carries more
+   leading for tashkeel and deeper descenders and a shorter ch measure. The
+   optical scale is now 1, because the composite faces balance the scripts. */
+p:lang(ar) {
+  max-inline-size: var(--irewak-measure-arabic);
+  font-size: calc(1em * var(--irewak-arabic-optical-scale));
+  line-height: var(--irewak-leading-arabic);
+}
+
+p:lang(ar) + p:lang(ar) {
+  margin-block-start: calc(var(--irewak-paragraph-gap) * var(--irewak-leading-arabic) * 1em);
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--irewak-target);
+  min-inline-size: var(--irewak-target);
+  color: var(--irewak-color-link);
+  text-decoration-thickness: var(--irewak-border-width);
+  text-underline-offset: var(--irewak-space-1);
+  transition: transform var(--irewak-motion-fast) var(--irewak-ease);
+}
+
+a:hover,
+a:focus-visible {
+  transform: translateX(var(--irewak-link-shift));
+}
+
+[dir="rtl"] a:hover,
+[dir="rtl"] a:focus-visible {
+  transform: translateX(calc(var(--irewak-link-shift) * -1));
+}
+
+:focus-visible {
+  outline: var(--irewak-focus-width) solid var(--irewak-color-focus);
+  outline-offset: var(--irewak-focus-offset);
+}
+
+::selection {
+  background: var(--irewak-brand-sunlight);
+  color: var(--irewak-ink-dark);
+}
+
+.irewak-shell {
+  inline-size: min(100%, var(--irewak-shell));
+  margin-inline: auto;
+  padding-inline: var(--irewak-space-page);
+}
+
+.irewak-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--irewak-stack-space, var(--irewak-space-5));
+}
+
+.irewak-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--irewak-cluster-space, var(--irewak-space-3));
+}
+
+.irewak-grid {
+  display: grid;
+  gap: var(--irewak-grid-space, var(--irewak-space-6));
+}
+
+.irewak-section {
+  padding-block: var(--irewak-space-8);
+}
+
+.irewak-rule {
+  border: 0;
+  border-block-start: var(--irewak-border-width) solid var(--irewak-color-border);
+  margin-block: 0;
+}
+
+.irewak-muted {
+  color: var(--irewak-color-ink-muted);
+}
+
+.irewak-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--irewak-target);
+  min-inline-size: var(--irewak-target);
+  border: var(--irewak-border-width) solid var(--irewak-color-border);
+  color: var(--irewak-color-action-ink);
+  background: var(--irewak-color-action);
+  font-family: var(--irewak-font-sans);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--irewak-motion-fast) var(--irewak-ease),
+    background-color var(--irewak-motion-standard) var(--irewak-ease),
+    color var(--irewak-motion-standard) var(--irewak-ease);
+}
+
+.irewak-action:active {
+  transform: translateY(var(--irewak-press-shift)) scale(var(--irewak-action-scale));
+}
+
+.irewak-action:disabled {
+  cursor: not-allowed;
+  opacity: var(--irewak-disabled-opacity);
+}
+
+/* Height-driven so width tracks height and the stone stays inside its aspect
+   band. The band is the shape rule and the content rule at once: at this
+   height only a 2-3 word command fits, which is exactly what this stone is
+   for. Long labels take a different control, never a stretched stone. */
+.irewak-action--horizontal {
+  block-size: var(--irewak-stone-block);
+  inline-size: max-content;
+  min-inline-size: calc(var(--irewak-stone-block) * var(--irewak-stone-horizontal-min-ratio));
+  max-inline-size: calc(var(--irewak-stone-block) * var(--irewak-stone-horizontal-max-ratio));
+  padding-block: 0;
+  padding-inline: var(--irewak-space-5);
+  border-radius: var(--irewak-radius-horizontal-ltr);
+}
+
+[dir="rtl"] .irewak-action--horizontal {
+  border-radius: var(--irewak-radius-horizontal-rtl);
+}
+
+.irewak-action--compact {
+  inline-size: var(--irewak-compact-inline);
+  aspect-ratio: var(--irewak-compact-ratio);
+  padding: var(--irewak-space-3);
+  border-radius: var(--irewak-radius-compact-ltr);
+  text-align: center;
+}
+
+[dir="rtl"] .irewak-action--compact {
+  border-radius: var(--irewak-radius-compact-rtl);
+}
+
+.irewak-action--attention {
+  --irewak-color-action: var(--irewak-brand-sunlight);
+  --irewak-color-action-ink: var(--irewak-ink-dark);
+}
+
+.irewak-action--active {
+  --irewak-color-action: var(--irewak-brand-teal);
+  --irewak-color-action-ink: var(--irewak-surface-dark);
+}
+
+.irewak-theme-control {
+  display: inline-flex;
+  gap: var(--irewak-space-2);
+  padding: var(--irewak-space-1);
+  border: var(--irewak-border-width) solid var(--irewak-color-border);
+  border-radius: var(--irewak-radius-soft);
+}
+
+.irewak-theme-control button {
+  min-block-size: var(--irewak-target);
+  min-inline-size: var(--irewak-target);
+  padding-inline: var(--irewak-space-3);
+  border: 0;
+  border-radius: var(--irewak-radius-soft);
+  color: var(--irewak-color-ink);
+  background: transparent;
+  font-family: var(--irewak-font-sans);
+  cursor: pointer;
+}
+
+.irewak-theme-control button[aria-pressed="true"] {
+  color: var(--irewak-surface-dark);
+  background: var(--irewak-brand-teal);
+  font-weight: 500;
+}
+
+.irewak-theme-sample {
+  padding: var(--irewak-space-6);
+  border-block-start: var(--irewak-border-width) solid var(--irewak-color-border);
+  background: var(--irewak-color-surface);
+  color: var(--irewak-color-ink);
+}
+
+@media (min-width: 48rem) {
+  .irewak-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  a {
+    text-decoration-line: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

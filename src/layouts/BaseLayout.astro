@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: 'ar' | 'en';
+  noindex?: boolean;
+  /** Same page in each language, for hreflang links. */
+  alternates?: Partial<Record<'ar' | 'en', string>>;
+}
+
+const { title, description, lang = 'ar', noindex = false, alternates = {} } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_AR' : 'en_US'} />
+    {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
+    {noindex && <meta name="robots" content="noindex" />}
+    <!-- Follow the system theme before first paint, so there is no flash. -->
+    <script is:inline>
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

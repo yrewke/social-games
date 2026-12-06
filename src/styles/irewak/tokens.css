@@ -1,0 +1,336 @@
+/* IREWAK tokens.
+ *
+ * The brand, and only the brand. Every value here is a decision someone made
+ * about IREWAK: a measured colour, an approved geometry, an authored duration.
+ * Nothing here is a layout convenience.
+ *
+ * The file is closed to feature work and open to brand decisions. A page that
+ * needs spacing, a size, or a radius takes it from Tailwind's own scale; a page
+ * that needs a value this file does not have has found a brand question, not a
+ * licence to write `p-[13px]`.
+ *
+ * Protected: see docs/agent-system/PROTECTED_CONTROL_PLANE.md.
+ */
+
+/* The bridge. Brand roles become Tailwind utility names, so `text-ink-muted`
+   resolves to the same custom property a stylesheet reads. The theme switch
+   moves the property and every layer follows without further work. */
+@theme inline {
+  --color-surface: var(--irewak-color-surface);
+  --color-surface-subtle: var(--irewak-color-surface-subtle);
+  --color-ink: var(--irewak-color-ink);
+  --color-ink-muted: var(--irewak-color-ink-muted);
+  --color-link: var(--irewak-color-link);
+  --color-focus: var(--irewak-color-focus);
+  --color-action: var(--irewak-color-action);
+  --color-action-ink: var(--irewak-color-action-ink);
+  --color-attention: var(--irewak-brand-sunlight);
+  --color-active: var(--irewak-brand-teal);
+  --font-sans: var(--irewak-font-sans);
+  --font-serif: var(--irewak-font-text);
+  --font-heading: var(--irewak-font-heading);
+  --font-display: var(--irewak-font-display);
+  --font-pixel-small: var(--irewak-font-pixel-small);
+  --font-pixel-large: var(--irewak-font-pixel-large);
+  /* Size picks the weight: 12-15px text is Medium. */
+  --text-xs--font-weight: var(--irewak-weight-small);
+  --text-sm--font-weight: var(--irewak-weight-small);
+}
+
+:root {
+  /* ---- Colour ----------------------------------------------------------- */
+
+  --irewak-brand-sunlight: #f4cf58;
+  --irewak-brand-sunlight-200: #ffe887;
+  /* Basalt (formerly "Indigo"): a dusty slate blue, HSL ~225 33% 42%. Renamed
+     so the role is named for what it is and never confused with the generic
+     default violet-indigo. Values are unchanged by the rename. */
+  --irewak-brand-basalt: #47598e;
+  --irewak-brand-basalt-light: #6f80b3;
+  --irewak-brand-teal: #2baa88;
+  /* Darker Teal reserved for Light-theme focus: plain Teal reaches only 2.64:1
+     on Surface Light, below the 3:1 non-text minimum. This reads 4.77:1. */
+  --irewak-brand-teal-deep: #1a7a5e;
+  --irewak-brand-chalk: #9f552d;
+
+  --irewak-surface-light: #f1f4f8;
+  --irewak-surface-dark: #101319;
+  --irewak-ink-dark: #1e2833;
+  --irewak-ink-dark-muted: #5f6b78;
+  --irewak-ink-light: #e8edf2;
+  --irewak-ink-light-muted: #a7b3be;
+
+  /* ---- Type ------------------------------------------------------------- */
+
+  /* Size alone picks face and weight, never role (approved 2026-11-16,
+     TYPOGRAPHY_AND_ICONS.md): 12-15px Rounded Medium, 16-24px Rounded
+     Regular, 25-39px Sharp Bold, 40px and up Sharp Black. The role names
+     stay so existing utilities keep working: `sans` and `text` are the
+     Rounded face, `heading` and `display` the Sharp face. The digital system
+     uses Pixel Small up to 32px and Pixel Large above it. */
+  --irewak-font-rounded: "IREWAK Rounded", system-ui, sans-serif;
+  --irewak-font-sharp: "IREWAK Sharp", system-ui, sans-serif;
+  --irewak-font-sans: var(--irewak-font-rounded);
+  --irewak-font-text: var(--irewak-font-rounded);
+  --irewak-font-heading: var(--irewak-font-sharp);
+  --irewak-font-display: var(--irewak-font-sharp);
+  --irewak-weight-small: 500;
+  --irewak-weight-text: 400;
+  --irewak-weight-heading: 700;
+  --irewak-weight-display: 900;
+  --irewak-font-pixel-small: "IREWAK Pixel Small", ui-monospace, monospace;
+  --irewak-font-pixel-large: "IREWAK Pixel Large", ui-monospace, monospace;
+  --irewak-font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --irewak-font-size-h1: clamp(2.5rem, 8vw, 5rem);
+  --irewak-font-size-h2: clamp(2rem, 5vw, 3.5rem);
+  --irewak-font-size-h3: clamp(1.3rem, 3vw, 1.9375rem);
+
+  /* Reading rhythm, approved 2026-07-27 and kept for the Somar faces.
+     Arabic carries more leading for tashkeel and deeper descenders. Somar's
+     Arabic ascends to 1.13em, so wrapped Arabic headings keep 1.45. */
+  --irewak-leading-latin: 1.6;
+  --irewak-leading-arabic: 1.8;
+  --irewak-leading-heading: 1.2;
+  --irewak-leading-heading-arabic: 1.45;
+  --irewak-measure-latin: 64ch;
+  --irewak-measure-arabic: 54ch;
+  --irewak-measure: 68ch;
+  --irewak-paragraph-gap: 0.9;
+  /* 1: Somar draws Arabic and Latin together in one file, so no element
+     scales Arabic on top of it. */
+  --irewak-arabic-optical-scale: 1;
+
+  /* ---- Structure -------------------------------------------------------- */
+
+  --irewak-shell: 80rem;
+  /* Minimum touch target. An accessibility floor, not a spacing choice. */
+  --irewak-target: 2.75rem;
+  --irewak-border-width: 0.0625rem;
+  --irewak-focus-width: 0.1875rem;
+  --irewak-focus-offset: 0.1875rem;
+  /* Space is the separator, and it only separates when the gap between groups
+     is clearly larger than the gap inside one. Below this ratio the grouping
+     stops existing perceptually and the page reads as evenly lit. */
+  --irewak-proximity-ratio: 2;
+
+  /* Interface stones. Two CSS families only; the official SVG logo stone is
+     never reconstructed in CSS. The horizontal stone carries 2-3 word text
+     commands, the compact stone a single word or icon. The horizontal radii
+     total 107% on the vertical axis, so browsers proportionally scale all
+     eight values to about 93.5%; the rendered shape is the approved one. */
+  --irewak-radius-horizontal-ltr: 36% 62% 45% 31% / 55% 62% 45% 41%;
+  --irewak-radius-horizontal-rtl: 62% 36% 31% 45% / 62% 55% 41% 45%;
+  --irewak-radius-compact-ltr: 76% 22% 19% 71% / 24% 37% 63% 69%;
+  --irewak-radius-compact-rtl: 22% 76% 71% 19% / 37% 24% 69% 63%;
+
+  /* Aspect bands. Outside these the irregular radius degrades: too narrow
+     reads as a pebble, too wide flattens into a pill. Tunable, not magic.
+
+     `--irewak-compact-inline` is unverified: COMPONENT_SYSTEM.md states
+     `clamp(86px, 9.5rem, 152px)` for the same stone, which disagrees with this
+     value by 60px. Neither number has been measured on real bilingual labels.
+     Settle it in a lab before either is trusted. */
+  --irewak-stone-block: 3rem;
+  --irewak-stone-horizontal-min-ratio: 2;
+  --irewak-stone-horizontal-max-ratio: 3;
+  --irewak-compact-inline: 5.75rem;
+  --irewak-compact-ratio: 1.18 / 1;
+  --irewak-compact-padding-block: 1.25rem;
+  --irewak-compact-padding-inline: 1rem;
+
+  /* ---- Overlays --------------------------------------------------------- */
+
+  /* Locked defaults from COMPONENT_SYSTEM.md. An overlay uses the page theme's
+     own surface: no glass, no blur, no invented floating material, and no
+     internal dividers or shadow. */
+  --irewak-overlay-padding: 1.5rem;
+  --irewak-overlay-padding-compact: 1.125rem;
+  --irewak-overlay-backdrop-opacity: 0.67;
+  --irewak-overlay-border-opacity-dark: 0.18;
+  --irewak-overlay-border-opacity-light: 0.16;
+  --irewak-overlay-corner-softness: 3%;
+
+  /* ---- Motion ----------------------------------------------------------- */
+
+  /* Every duration MOTION_SYSTEM.md authors, so a component reads the moment
+     it is animating rather than copying a number out of the document. Exits
+     are shorter than the entrances they reverse, without exception. */
+  --irewak-motion-fast: 160ms;
+  --irewak-motion-standard: 240ms;
+  --irewak-motion-focus: 120ms;
+  --irewak-motion-press: 100ms;
+  --irewak-motion-press-return: 150ms;
+  --irewak-motion-hover: 180ms;
+  --irewak-motion-checkbox: 140ms;
+  --irewak-motion-switch: 160ms;
+  --irewak-motion-chip: 160ms;
+  --irewak-motion-segmented: 180ms;
+  --irewak-motion-disclosure: 220ms;
+  --irewak-motion-theme: 220ms;
+  --irewak-motion-route: 240ms;
+  --irewak-motion-feedback: 180ms;
+  --irewak-motion-popover-in: 160ms;
+  --irewak-motion-popover-out: 120ms;
+  --irewak-motion-dropdown-in: 200ms;
+  --irewak-motion-dropdown-out: 150ms;
+  --irewak-motion-modal-in: 340ms;
+  --irewak-motion-modal-out: 220ms;
+  --irewak-motion-backdrop-in: 240ms;
+  --irewak-motion-backdrop-out: 180ms;
+  --irewak-motion-drawer-in: 420ms;
+  --irewak-motion-drawer-out: 300ms;
+  --irewak-motion-section: 520ms;
+  --irewak-motion-stagger: 70ms;
+
+  /* Progress that appears too eagerly flashes, and progress that vanishes too
+     quickly reads as a glitch rather than as a finished operation. */
+  --irewak-motion-loading-delay: 800ms;
+  --irewak-motion-loading-minimum: 350ms;
+  --irewak-motion-loading-hold: 300ms;
+
+  --irewak-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --irewak-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Travel. Small enough to read as arrival rather than as flight. */
+  --irewak-link-shift: 0.1875rem;
+  --irewak-press-shift: 0.125rem;
+  --irewak-modal-rise: 0.75rem;
+  --irewak-modal-fall: 0.5rem;
+  --irewak-section-rise: 1.5rem;
+  --irewak-feedback-rise: 0.25rem;
+  --irewak-action-scale: 0.985;
+  --irewak-disabled-opacity: 0.55;
+
+  /* ---- Dawn ------------------------------------------------------------- */
+
+  /* The sky anchors. The gradient built from them is assembled in `dawn.css`
+     as percentages of the root element, so the sky is the document and scales
+     with whatever the page turns out to be. */
+  --irewak-dawn-night: #10131b;
+  --irewak-dawn-secondary: #161c27;
+  --irewak-dawn-blue: #17263d;
+  --irewak-dawn-sky: #315b7d;
+
+  /* Where light ink stops being safe, where the two exceptional fallbacks
+     cross at about 4.58:1, and where ordinary dark ink clears on its own. Read
+     by `src/scripts/dawn-ink.js`, which places each block by these and nothing
+     else. Positions in the sky, so percentages of the document. */
+  --irewak-dawn-ink-light-until: 84.206%;
+  --irewak-dawn-ink-fallback-switch: 85.53%;
+  --irewak-dawn-ink-dark-from: 88.584%;
+
+  /* Stars, counted against the viewport rather than the document. The reader
+     meets the first screen, and it has to read the same whether the page below
+     it is two screens or thirty; a density set against the document does the
+     reverse and crowds the opening of a long page.
+
+     The field is cut into bands of a quarter viewport. The first band and the
+     last one are set here, everything between is read off the band index, and
+     a longer page simply has more bands to spread the same decline over. */
+  --irewak-dawn-star-band: 0.25;
+
+  /* Stars per 1000px of viewport width in the first band, and what is left of
+     that opening count by the last band. Width is read once and takes no
+     further part: a narrow screen opens on fewer stars and thins out along the
+     same line, rather than packing the same stars tighter.
+
+     `3.5` puts roughly one star per 57,000px² of opening sky. A CSS pixel is
+     defined against a viewing distance, so it holds across a phone and a
+     monitor; at that spacing the field reads about as full as a suburban sky,
+     between a city one and open country. The brand's 134 stars over a 38rem
+     composition is denser than open country by three times, which suits a
+     single hero screen and not a page of thirty. */
+  --irewak-dawn-star-density: 3.5;
+  --irewak-dawn-star-tail: 0.12;
+  --irewak-dawn-star-curve: 1.8;
+
+  --irewak-dawn-star-min-size: 0.7px;
+  --irewak-dawn-star-max-size: 1.6px;
+  --irewak-dawn-star-min-opacity: 0.08;
+  --irewak-dawn-star-max-opacity: 0.85;
+
+  /* Midnight, not a crowd. The brightness draw is bent by band: near the top
+     most stars come out bright, near the end most come out faint. Bending the
+     distribution rather than lowering a ceiling leaves a few bright stars deep
+     in the field, which is what a real sky does. */
+  --irewak-dawn-star-contrast-near: 0.6;
+  --irewak-dawn-star-contrast-far: 5;
+  --irewak-dawn-star-depth-dim: 0.45;
+  --irewak-dawn-star-end: 78%;
+
+  /* Unset: the sky is drawn fresh on every visit. Set it to a number to pin
+     the arrangement, which is what makes a sky comparable against a screenshot
+     or a reported one reproducible. */
+  --irewak-dawn-star-seed: auto;
+}
+
+/* ---- Theme roles -------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --irewak-color-surface: var(--irewak-surface-light);
+  --irewak-color-surface-subtle: color-mix(in oklab, var(--irewak-surface-light) 90%, var(--irewak-brand-basalt) 10%);
+  --irewak-color-ink: var(--irewak-ink-dark);
+  --irewak-color-ink-muted: var(--irewak-ink-dark-muted);
+  --irewak-color-link: var(--irewak-brand-basalt);
+  --irewak-color-focus: var(--irewak-brand-teal-deep);
+  --irewak-color-border: color-mix(in oklab, var(--irewak-ink-dark) 18%, transparent);
+  --irewak-color-action: var(--irewak-brand-basalt);
+  --irewak-color-action-ink: var(--irewak-ink-light);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --irewak-color-surface: var(--irewak-surface-dark);
+  --irewak-color-surface-subtle: color-mix(in oklab, var(--irewak-surface-dark) 88%, var(--irewak-brand-basalt) 12%);
+  --irewak-color-ink: var(--irewak-ink-light);
+  --irewak-color-ink-muted: var(--irewak-ink-light-muted);
+  --irewak-color-link: var(--irewak-brand-basalt-light);
+  --irewak-color-focus: var(--irewak-brand-teal);
+  --irewak-color-border: color-mix(in oklab, var(--irewak-ink-light) 20%, transparent);
+  /* Basalt as the dark action fill separated from the page by only 2.73:1.
+     Basalt Light reads 4.79:1 against Surface Dark, and Surface Dark ink on it
+     reads 4.79:1 in turn, so both the boundary and the label clear their
+     thresholds. Light ink on this fill would not. */
+  --irewak-color-action: var(--irewak-brand-basalt-light);
+  --irewak-color-action-ink: var(--irewak-surface-dark);
+}
+
+/* Dawn is a page-level narrative context, so its roles are selected by the
+   root class rather than by `data-theme`: it never participates in the
+   ordinary switch and a Dawn page never carries a Light or Dark value to be
+   overridden. The sky itself lives in `dawn.css`. */
+.irewak-dawn {
+  color-scheme: dark;
+  --irewak-color-surface: var(--irewak-surface-dark);
+  --irewak-color-surface-subtle: var(--irewak-dawn-blue);
+  --irewak-color-ink: var(--irewak-ink-light);
+  --irewak-color-ink-muted: var(--irewak-ink-light-muted);
+  --irewak-color-link: var(--irewak-brand-sunlight);
+  --irewak-color-focus: var(--irewak-brand-teal);
+  --irewak-color-border: color-mix(in oklab, var(--irewak-ink-light) 22%, transparent);
+  --irewak-color-action: var(--irewak-brand-sunlight);
+  --irewak-color-action-ink: var(--irewak-ink-dark);
+}
+
+/* ---- Scheduled for deletion --------------------------------------------- */
+
+/* Not brand. These eight step values and the soft radius are Tailwind's own
+   scale under other names: 0.25/0.5/0.75/1/1.5/2/3/4rem are `1 2 3 4 6 8 12
+   16`, and 0.375rem is `rounded-md`. They remain only because
+   `foundation.css`, `wathba.css`, and one page still read them in 53 places,
+   and all three are slated for removal. Delete this block with them; do not
+   add to it, and do not use it in new work. */
+:root {
+  --irewak-space-1: 0.25rem;
+  --irewak-space-2: 0.5rem;
+  --irewak-space-3: 0.75rem;
+  --irewak-space-4: 1rem;
+  --irewak-space-5: 1.5rem;
+  --irewak-space-6: 2rem;
+  --irewak-space-7: 3rem;
+  --irewak-space-8: 4rem;
+  --irewak-space-page: clamp(1rem, 4vw, 3rem);
+  --irewak-radius-soft: 0.375rem;
+}

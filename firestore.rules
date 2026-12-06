@@ -1,0 +1,137 @@
+rules_version = '2';
+
+// Q Games rooms. Authorization uses the Firebase Auth uid, never a display
+// name. The client runs game rules in a transaction; these rules make sure a
+// write is a valid move by a real member, whatever the client claims.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function validName(n) { return n is string && n.size() >= 1 && n.size() <= 24; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function stamped() { return request.resource.data.updatedAt == request.time; }
+
+    match /rooms/{roomId} {
+      function room() { return resource.data; }
+      function next() { return request.resource.data; }
+      function isMember() { return signedIn() && uid() in room().members; }
+      function nextRevision() { return next().revision == room().revision + 1; }
+      function currentPlayer() { return room().order[room().turn]; }
+      function sameOrderSet() { return next().order.size() == room().order.size() && next().order.hasAll(room().order); }
+      // Turn clocks run on server time only: a client cannot pick its own deadline.
+      function turnStampedNow() { return next().turnStartedAt == request.time; }
+      function turnExpired() {
+        return room().turnSeconds > 0 && room().turnStartedAt != null
+          && request.time > room().turnStartedAt + duration.value(room().turnSeconds, 's');
+      }
+
+      // Members only. Non-members cannot read state, deck or player names.
+      allow read: if isMember();
+
+      allow create: if signedIn()
+        && next().keys().hasOnly(['name', 'lang', 'packId', 'ordered', 'creator', 'members', 'order', 'turn', 'phase',
+                                  'used', 'revealed', 'revision', 'turnSeconds', 'turnStartedAt', 'lastAdmitted', 'createdAt', 'updatedAt'])
+        && next().creator == uid()
+        && next().members.keys().hasOnly([uid()]) && validName(next().members[uid()])
+        && next().order == [uid()]
+        && next().phase == 'lobby' && next().turn == 0 && next().used == [] && next().revealed == null
+        && next().revision == 0 && next().turnStartedAt == null && next().lastAdmitted == null
+        && next().name is string && next().name.size() <= 40
+        && next().lang in ['ar', 'en'] && next().ordered is bool && next().packId is string
+        && next().turnSeconds is int && next().turnSeconds >= 0 && next().turnSeconds <= 1800
+        && next().createdAt == request.time && stamped();
+
+      // Self-join before the game starts. Written without a read, so it is
+      // checked field by field: only my own entry, appended to the order.
+      function lobbyJoin() {
+        return signedIn() && room().phase == 'lobby' && !(uid() in room().members)
+          && changed().hasOnly(['members', 'order', 'revision', 'updatedAt'])
+          && next().members.diff(room().members).affectedKeys().hasOnly([uid()])
+          && validName(next().members[uid()])
+          && next().order == room().order.concat([uid()])
+          && nextRevision() && stamped()
+          && room().order.size() < 20;
+      }
+
+      // A member admits someone who asked, after the game has started.
+      function approveJoin() {
+        let newcomer = next().lastAdmitted;
+        return isMember() && room().phase in ['choosing', 'revealed']
+          && changed().hasOnly(['members', 'order', 'revision', 'lastAdmitted', 'updatedAt'])
+          && !(newcomer in room().members)
+          && exists(/databases/$(database)/documents/rooms/$(roomId)/joinRequests/$(newcomer))
+          && next().members.diff(room().members).affectedKeys().hasOnly([newcomer])
+          && validName(next().members[newcomer])
+          && next().order == room().order.concat([newcomer])
+          && nextRevision() && stamped();
+      }
+
+      function startGame() {
+        return isMember() && room().phase == 'lobby' && next().phase == 'choosing'
+          && room().order.size() >= 2 && sameOrderSet() && next().turn == 0
+          && changed().hasOnly(['phase', 'order', 'turn', 'revision', 'turnStartedAt', 'updatedAt'])
+          && turnStampedNow() && nextRevision() && stamped();
+      }
+
+      function revealCard() {
+        return isMember() && uid() == currentPlayer()
+          && room().phase == 'choosing' && next().phase == 'revealed'
+          && next().used.size() == room().used.size() + 1 && next().used.hasAll(room().used)
+          && next().revealed.playerA == uid()
+          && changed().hasOnly(['phase', 'used', 'revealed', 'revision', 'updatedAt'])
+          && nextRevision() && stamped();
+      }
+
+      // The current player moves on, or anyone once the turn has run out.
+      function nextTurn() {
+        return isMember() && room().phase in ['choosing', 'revealed'] && next().phase in ['choosing', 'finished']
+          && (uid() == currentPlayer() || turnExpired())
+          && next().turn == (room().turn + 1) % room().order.size()
+          && next().revealed == null
+          && changed().hasOnly(['phase', 'revealed', 'turn', 'revision', 'turnStartedAt', 'updatedAt'])
+          && (next().phase == 'finished' ? next().turnStartedAt == null : turnStampedNow()) && nextRevision() && stamped();
+      }
+
+      function endGame() {
+        return isMember() && room().phase != 'finished' && next().phase == 'finished'
+          && changed().hasOnly(['phase', 'revealed', 'revision', 'turnStartedAt', 'updatedAt'])
+          && nextRevision() && stamped();
+      }
+
+      allow update: if lobbyJoin() || approveJoin() || startGame() || revealCard() || nextTurn() || endGame();
+      allow delete: if false;
+
+      // Immutable question snapshot, written once by the creator with the room.
+      match /content/deck {
+        allow read: if signedIn() && uid() in get(/databases/$(database)/documents/rooms/$(roomId)).data.members;
+        allow create: if signedIn()
+          && getAfter(/databases/$(database)/documents/rooms/$(roomId)).data.creator == uid()
+          && !exists(/databases/$(database)/documents/rooms/$(roomId))
+          && request.resource.data.keys().hasOnly(['questions'])
+          && request.resource.data.questions is list
+          && request.resource.data.questions.size() <= 300;
+        allow update, delete: if false;
+      }
+
+      match /joinRequests/{requestUid} {
+        function theRoom() { return get(/databases/$(database)/documents/rooms/$(roomId)).data; }
+        function memberOfRoom() { return signedIn() && uid() in theRoom().members; }
+
+        allow read: if signedIn() && (uid() == requestUid || memberOfRoom());
+        allow create: if signedIn() && uid() == requestUid
+          && !(uid() in theRoom().members)
+          && theRoom().phase in ['choosing', 'revealed']
+          && request.resource.data.keys().hasOnly(['name', 'status', 'createdAt'])
+          && validName(request.resource.data.name)
+          && request.resource.data.status == 'pending'
+          && request.resource.data.createdAt == request.time;
+        // Approval rides in the same transaction that admits the player.
+        allow update: if memberOfRoom()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'approved';
+        allow delete: if signedIn() && uid() == requestUid;
+      }
+    }
+  }
+}

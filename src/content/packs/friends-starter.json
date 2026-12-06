@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "friends-starter",
+  "title": {
+    "en": "Friends starter",
+    "ar": "بداية الأصدقاء"
+  },
+  "mode": "shuffle",
+  "questions": [
+    {
+      "id": "fs-001",
+      "category": "interaction",
+      "intensity": "light",
+      "minPlayers": 2,
+      "text": {
+        "en": "{playerA}, ask {playerB} about a small moment that made their week better.",
+        "ar": "يا {playerA}، اسأل {playerB} عن لحظة بسيطة جعلت أسبوعه أجمل."
+      }
+    },
+    {
+      "id": "fs-002",
+      "category": "funny",
+      "intensity": "light",
+      "text": {
+        "en": "What is the strangest thing you have ever eaten, and would you eat it again?",
+        "ar": "ما أغرب طعام تذوقته في حياتك؟ وهل تأكله مرة أخرى؟"
+      }
+    },
+    {
+      "id": "fs-003",
+      "category": "personal",
+      "intensity": "light",
+      "text": {
+        "en": "What did you want to be when you were ten?",
+        "ar": "ماذا كنت تحلم أن تصبح حين كنت في العاشرة؟"
+      }
+    },
+    {
+      "id": "fs-004",
+      "category": "would-you-rather",
+      "intensity": "light",
+      "text": {
+        "en": "Would you rather always be ten minutes early or always twenty minutes late?",
+        "ar": "أيهما تفضّل: أن تصل دائمًا قبل موعدك بعشر دقائق، أم بعده بعشرين دقيقة؟"
+      }
+    },
+    {
+      "id": "fs-005",
+      "category": "friendship",
+      "intensity": "medium",
+      "minPlayers": 2,
+      "text": {
+        "en": "{playerA}, tell {playerB} one thing you noticed about them that they might not know.",
+        "ar": "يا {playerA}، أخبر {playerB} بشيء لاحظته فيه وقد لا يعرفه عن نفسه."
+      }
+    },
+    {
+      "id": "fs-006",
+      "category": "deep",
+      "intensity": "medium",
+      "text": {
+        "en": "What is something you changed your mind about in the last year?",
+        "ar": "ما الأمر الذي غيّرت رأيك فيه خلال العام الماضي؟"
+      }
+    },
+    {
+      "id": "fs-007",
+      "category": "dare",
+      "intensity": "light",
+      "text": {
+        "en": "Do your best impression of someone in the room. They guess who.",
+        "ar": "قلّد أحد الحاضرين، وعلى البقية أن يخمّنوا من هو."
+      }
+    },
+    {
+      "id": "fs-008",
+      "category": "riddle",
+      "intensity": "light",
+      "text": {
+        "en": "Riddle: the more you take, the more you leave behind. What am I? (footsteps)",
+        "ar": "لغز: كلما أخذت مني أكثر، تركت خلفك أكثر. فمن أنا؟ (الخطوات)"
+      }
+    },
+    {
+      "id": "fs-009",
+      "category": "personal",
+      "intensity": "medium",
+      "text": {
+        "en": "Which habit of yours are you most proud of?",
+        "ar": "ما العادة التي تفخر بها أكثر من غيرها؟"
+      }
+    },
+    {
+      "id": "fs-010",
+      "category": "funny",
+      "intensity": "light",
+      "text": {
+        "en": "If your life had a theme song, what would it be?",
+        "ar": "لو كانت لحياتك أغنية افتتاحية، فماذا تكون؟"
+      }
+    },
+    {
+      "id": "fs-011",
+      "category": "deep",
+      "intensity": "deep",
+      "text": {
+        "en": "When did you last feel really understood by someone?",
+        "ar": "متى شعرت آخر مرة أن أحدًا فهمك حقًا؟"
+      }
+    },
+    {
+      "id": "fs-012",
+      "category": "interaction",
+      "intensity": "light",
+      "minPlayers": 3,
+      "text": {
+        "en": "Everyone points at who would survive longest on a desert island. {playerA} explains the result.",
+        "ar": "ليُشِر الجميع إلى من سيصمد أطول مدة على جزيرة مهجورة، ثم يشرح {playerA} النتيجة."
+      }
+    }
+  ]
+}

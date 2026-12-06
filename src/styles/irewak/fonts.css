@@ -1,0 +1,60 @@
+/* IREWAK type system, approved 2026-11-16 (TYPOGRAPHY_AND_ICONS.md).
+ *
+ * Size alone picks the face and the weight:
+ *   12-15px  IREWAK Rounded, Medium
+ *   16-24px  IREWAK Rounded, Regular
+ *   25-39px  IREWAK Sharp, Bold
+ *   40px+    IREWAK Sharp, Black
+ * Digital identities: IREWAK Pixel Small up to 32px, IREWAK Pixel Large above.
+ *
+ * Somar Sans (sharp) and Somar Rounded are one family by Baianat. Each file
+ * carries Arabic and Latin drawn together, so no unicode split and no size
+ * adjustment is needed. Baianat publishes Somar free for personal and
+ * commercial use (see LICENSE-NOTE.md beside the files).
+ *
+ * Each face covers a weight range, so a stray weight resolves to the nearest
+ * approved one instead of a synthetic bold. */
+
+@font-face {
+  font-family: "IREWAK Rounded";
+  src: url("../fonts/web/somar-rounded-regular.woff2") format("woff2");
+  font-weight: 100 450;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IREWAK Rounded";
+  src: url("../fonts/web/somar-rounded-medium.woff2") format("woff2");
+  font-weight: 451 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IREWAK Rounded";
+  src: url("../fonts/web/somar-rounded-bold.woff2") format("woff2");
+  font-weight: 601 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IREWAK Rounded";
+  src: url("../fonts/web/somar-rounded-black.woff2") format("woff2");
+  font-weight: 801 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IREWAK Sharp";
+  src: url("../fonts/web/somar-sans-bold.otf") format("opentype");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IREWAK Sharp";
+  src: url("../fonts/web/somar-sans-black.otf") format("opentype");
+  font-weight: 801 900;
+  font-display: swap;
+}
+
+/* Pixel faces omitted: Q Games is not a digital-identity product. */

@@ -1,0 +1,8 @@
+---
+import LocalGameApp from '../components/LocalGameApp';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Q Games — Play" noindex>
+  <LocalGameApp client:only="react" />
+</BaseLayout>
