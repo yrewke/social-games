@@ -20,7 +20,7 @@ export function RoomView({ roomId, uid, pack }: { roomId: string; uid: string; p
   if (r.status === 'outsider') return <JoinForm onJoin={r.join} />;
 
   const room = r.room!;
-  const players = room.order.map((id) => ({ id, name: room.members[id] }));
+  const players = room.order.map((id) => ({ id, name: room.members[id], avatar: room.avatars?.[id] }));
 
   return (
     <div className="flex flex-1 flex-col gap-8">
