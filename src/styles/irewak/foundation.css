@@ -48,10 +48,10 @@ h3:lang(ar) {
   line-height: var(--irewak-leading-heading-arabic);
 }
 
-/* Face and weight follow computed size: 16-24px Rounded Regular, 25-39px
+/* Face and weight follow computed size: 16-20px Rounded Regular, 21-39px
    Sharp Bold, 40px and up Sharp Black. `h1` never computes below 40px.
-   `h2` (5vw) reaches 40px at an 800px viewport, and `h3` (3vw) reaches 25px
-   at about 833px. */
+   `h2` (5vw) reaches 40px at an 800px viewport. `h3` never computes below
+   20.8px, so it is always Sharp Bold. */
 h1 {
   font-family: var(--irewak-font-display);
   font-size: var(--irewak-font-size-h1);
@@ -65,9 +65,9 @@ h2 {
 }
 
 h3 {
-  font-family: var(--irewak-font-text);
+  font-family: var(--irewak-font-heading);
   font-size: var(--irewak-font-size-h3);
-  font-weight: var(--irewak-weight-text);
+  font-weight: var(--irewak-weight-heading);
 }
 
 @media (min-width: 50rem) {
@@ -77,12 +77,6 @@ h3 {
   }
 }
 
-@media (min-width: 52.0834rem) {
-  h3 {
-    font-family: var(--irewak-font-heading);
-    font-weight: var(--irewak-weight-heading);
-  }
-}
 
 p {
   max-inline-size: var(--irewak-measure-latin);

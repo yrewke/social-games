@@ -11,3 +11,4 @@ firebase-debug.*.log
 *-debug.*.log
 .claude/settings.local.json
 
+.talismans/

@@ -63,8 +63,8 @@
   /* ---- Type ------------------------------------------------------------- */
 
   /* Size alone picks face and weight, never role (approved 2026-11-16,
-     TYPOGRAPHY_AND_ICONS.md): 12-15px Rounded Medium, 16-24px Rounded
-     Regular, 25-39px Sharp Bold, 40px and up Sharp Black. The role names
+     TYPOGRAPHY_AND_ICONS.md): 12-15px Rounded Medium, 16-20px Rounded
+     Regular, 21-39px Sharp Bold, 40px and up Sharp Black. The role names
      stay so existing utilities keep working: `sans` and `text` are the
      Rounded face, `heading` and `display` the Sharp face. The digital system
      uses Pixel Small up to 32px and Pixel Large above it. */
