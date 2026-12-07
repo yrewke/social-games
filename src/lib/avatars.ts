@@ -1,6 +1,6 @@
 import type { Lang } from '../game/engine';
 
-/** Built-in avatars: the twelve Chinese zodiac animals (Microsoft Fluent Emoji, MIT). */
+/** Built-in avatars: original talismans of the twelve Chinese zodiac animals. */
 export const ZODIAC = [
   { id: 'rat', en: 'Rat', ar: 'الفأر' },
   { id: 'ox', en: 'Ox', ar: 'الثور' },
