@@ -1,7 +1,11 @@
 // The only module that knows Firebase is configured. Everything else imports
 // `auth` and `db` from here, so a later provider change touches one file.
 import { initializeApp } from 'firebase/app';
-import { getAuth, onAuthStateChanged, signInAnonymously, type User } from 'firebase/auth';
+import {
+  getAuth, GoogleAuthProvider, linkWithPopup, onAuthStateChanged, signInAnonymously, signInWithCredential, signInWithPopup, signOut,
+  type User,
+} from 'firebase/auth';
+import { FirebaseError } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 
 // Firebase web config is public by design (it ships in every page); access is
@@ -27,4 +31,29 @@ export function ensureUser(): Promise<User> {
       else signInAnonymously(auth).then((c) => resolve(c.user), reject);
     }, reject);
   });
+}
+
+/**
+ * Google sign-in. A guest is upgraded in place (same uid, so room seats stay);
+ * if that Google account already exists, this device switches to it instead.
+ */
+export async function signInWithGoogle(): Promise<User> {
+  const provider = new GoogleAuthProvider();
+  const current = auth.currentUser;
+  if (!current?.isAnonymous) return (await signInWithPopup(auth, provider)).user;
+  try {
+    const { user } = await linkWithPopup(current, provider);
+    await user.reload();
+    return auth.currentUser ?? user;
+  } catch (e) {
+    const credential = e instanceof FirebaseError && e.code === 'auth/credential-already-in-use' && GoogleAuthProvider.credentialFromError(e);
+    if (!credential) throw e;
+    return (await signInWithCredential(auth, credential)).user;
+  }
+}
+
+/** Back to a fresh guest. */
+export async function signOutToGuest(): Promise<User> {
+  await signOut(auth);
+  return (await signInAnonymously(auth)).user;
 }

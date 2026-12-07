@@ -4,6 +4,10 @@ import type { Lang } from '../game/engine';
 // which TypeScript enforces through `satisfies`.
 const en = {
   appName: 'Social Games',
+  playingAsGuest: 'Playing as a guest',
+  signInGoogle: 'Sign in with Google',
+  signedInAs: 'Signed in as',
+  signOut: 'Sign out',
   switchLang: 'العربية',
   playerName: 'Player name',
   add: 'Add',
@@ -51,6 +55,10 @@ const en = {
 
 const ar = {
   appName: 'ألعاب اجتماعية',
+  playingAsGuest: 'تلعب ضيفًا',
+  signInGoogle: 'سجّل الدخول بحساب Google',
+  signedInAs: 'مسجّل باسم',
+  signOut: 'سجّل الخروج',
   switchLang: 'English',
   playerName: 'اسم اللاعب',
   add: 'أضف',

@@ -7,7 +7,14 @@
   },
   "auth": {
     "providers": {
-      "anonymous": true
+      "anonymous": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Social Games",
+        "supportEmail": "yrewke@gmail.com",
+        "authorizedRedirectUris": [
+          "https://q-games-9f8a2.firebaseapp.com/__/auth/handler"
+        ]
+      }
     }
   }
 }
