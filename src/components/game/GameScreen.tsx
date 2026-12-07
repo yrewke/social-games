@@ -46,9 +46,11 @@ export function GameScreen({ game }: { game: GameController }) {
           />
           {game.canAct && (
             <div className="flex items-center gap-4">
-              <StoneButton shape="compact" tone="attention" onClick={game.revealRandom} aria-label={t('random')}>
-                <Shuffle size={24} />
-              </StoneButton>
+              {!s.ordered && (
+                <StoneButton shape="compact" tone="attention" onClick={game.revealRandom} aria-label={t('random')}>
+                  <Shuffle size={24} />
+                </StoneButton>
+              )}
               <QuietButton onClick={game.next}>{t('pass')}</QuietButton>
             </div>
           )}
