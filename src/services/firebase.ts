@@ -4,13 +4,15 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, onAuthStateChanged, signInAnonymously, type User } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
+// Firebase web config is public by design (it ships in every page); access is
+// enforced by firestore.rules. .env values override it, e.g. for another project.
 const app = initializeApp({
-  apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
-  authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.PUBLIC_FIREBASE_APP_ID,
+  apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY || "AIzaSyAvXQyFMBpB5BFlW3v8U9cBcYZjKRUWstI",
+  authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN || "q-games-9f8a2.firebaseapp.com",
+  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT_ID || "q-games-9f8a2",
+  storageBucket: import.meta.env.PUBLIC_FIREBASE_STORAGE_BUCKET || "q-games-9f8a2.firebasestorage.app",
+  messagingSenderId: import.meta.env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "19039001665",
+  appId: import.meta.env.PUBLIC_FIREBASE_APP_ID || "1:19039001665:web:8b56edecc1e4de0ee0bac0",
 });
 
 export const auth = getAuth(app);
