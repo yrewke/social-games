@@ -1,7 +1,8 @@
 import { FirebaseError } from 'firebase/app';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameController } from '../game/controller';
-import { currentPlayerId, remaining, type Action, type Pack, type Question } from '../game/engine';
+import { getPack } from '../content/packs';
+import { currentPlayerId, remaining, type Action, type Question } from '../game/engine';
 import { serverClockOffset } from '../lib/clock';
 import { randomSeed } from '../lib/random';
 import {
@@ -15,7 +16,7 @@ export type RoomStatus = 'loading' | 'outsider' | 'requested' | 'member' | 'notF
  * Everything one device needs for one online room: membership, live state,
  * pending join requests, and a GameController for the shared game screens.
  */
-export function useRoomGame(roomId: string, uid: string, pack: Pack) {
+export function useRoomGame(roomId: string, uid: string) {
   const [status, setStatus] = useState<RoomStatus>('loading');
   const [room, setRoom] = useState<RoomDoc | null>(null);
   const [deck, setDeck] = useState<Question[] | null>(null);
@@ -115,7 +116,7 @@ export function useRoomGame(roomId: string, uid: string, pack: Pack) {
 
   const game: GameController = {
     state,
-    pack,
+    pack: getPack(room?.packId ?? ''),
     canAct: myTurn,
     canSkip: !myTurn && deadline !== null && now > deadline,
     deadline,

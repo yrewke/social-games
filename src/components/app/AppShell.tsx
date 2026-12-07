@@ -16,6 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="flex items-center gap-2 text-xs text-ink-muted" dir="ltr">
         <img src={logo.src} alt="IREWAK" width={20} height={20} />
         {t('credit')}
+        <a href={lang === 'ar' ? '/about/' : '/en/about/'} className="ms-auto">{t('about')}</a>
       </footer>
     </div>
   );

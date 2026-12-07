@@ -1,0 +1,123 @@
+---
+// About page: how to play, where the questions come from, and credits.
+// Pack sources are read from the packs themselves, so a new pack lists itself.
+import { PACKS } from '../content/packs';
+
+interface Props {
+  lang: 'ar' | 'en';
+}
+
+const { lang } = Astro.props;
+const home = lang === 'ar' ? '/' : '/en/';
+
+const copy = {
+  ar: {
+    title: 'عن ألعاب اجتماعية',
+    lead: 'لعبة أسئلة مجانية تجمع الأصدقاء حول هاتف واحد أو عدة هواتف. لا تحتاج إلى تثبيت تطبيق، ويكفيك رابط.',
+    howTitle: 'طريقة اللعب',
+    how: [
+      'أنشئ غرفة، واختر حزمة الأسئلة ومدة الدور، ثم أرسل الرابط إلى أصدقائك.',
+      'يدخل كل صديق باسمه، ويختار صورة من الأبراج أو يستخدم صورة حسابه في Google.',
+      'حين يكتمل لاعبان على الأقل، يبدأ أي لاعب اللعبة.',
+      'في دورك، اقلب بطاقة واقرأ السؤال بصوت عالٍ، وأجب عنه أو حاور فيه من يذكره السؤال. ثم انقل الدور إلى التالي.',
+      'إذا انتهت مدة الدور، يستطيع أي لاعب أن يتخطاه. ومن يصل متأخرًا يطلب الدخول، ويسمح له أي لاعب في الغرفة.',
+      'لا يملك منشئ الغرفة صلاحيات خاصة، فاللعبة تستمر حتى لو غادر.',
+    ],
+    oneTitle: 'اللعب على هاتف واحد',
+    one: 'أضف أسماء اللاعبين، ثم مرروا الهاتف بينكم مع كل دور. لا يحتاج هذا الوضع إلى إنترنت بعد فتح الصفحة.',
+    packsTitle: 'حزم الأسئلة ومصادرها',
+    packsLead: 'في الحزم العشوائية تختار أي بطاقة تشاء. وفي الحزم المرتبة تُكشف البطاقات بالترتيب، لأن الأسئلة مصممة لتتدرج من الخفيف إلى العميق.',
+    shuffle: 'بأي ترتيب',
+    ordered: 'بالترتيب',
+    questions: 'سؤالًا',
+    sourceLink: 'المصدر',
+    privacyTitle: 'الخصوصية',
+    privacy: 'تدخل ضيفًا دون حساب، أو بحساب Google إن شئت. لا نحفظ إلا الاسم والصورة اللذين تختارهما وحالة اللعب داخل الغرفة، ولا يرى الغرفة إلا أعضاؤها.',
+    creditsTitle: 'شكر وحقوق',
+    credits: [
+      ['صور الأبراج من Microsoft Fluent Emoji، برخصة MIT.', 'https://github.com/microsoft/fluentui-emoji'],
+      ['خطّا Somar Sans وSomar Rounded من Baianat.', 'https://www.behance.net/gallery/113169369/Somar-Sans-Typeface'],
+      ['الكود مفتوح المصدر برخصة MIT.', 'https://github.com/yrewke/social-games'],
+    ],
+    by: 'صنعها أحمد مدوي تحت هوية إرواك.',
+    back: 'العودة إلى الصفحة الرئيسية',
+  },
+  en: {
+    title: 'About Social Games',
+    lead: 'A free question game that brings friends together around one phone or several. No app to install; a link is enough.',
+    howTitle: 'How to play',
+    how: [
+      'Create a room, choose a question pack and a turn length, then send the link to your friends.',
+      'Each friend joins with a name and picks a zodiac picture or uses their Google photo.',
+      'Once at least two players are in, anyone can start the game.',
+      'On your turn, flip a card, read the question aloud, and answer it or talk it through with whoever it names. Then pass the turn on.',
+      'When a turn runs out, any player can skip it. Late arrivals ask to join, and any player in the room can let them in.',
+      'The person who created the room has no special powers, so the game goes on even if they leave.',
+    ],
+    oneTitle: 'Playing on one phone',
+    one: 'Add the players’ names and pass the phone around each turn. This mode needs no internet once the page is open.',
+    packsTitle: 'Question packs and sources',
+    packsLead: 'In shuffled packs you pick any card. In ordered packs the cards are revealed in sequence, because the questions are designed to move from light to deep.',
+    shuffle: 'Any order',
+    ordered: 'In order',
+    questions: 'questions',
+    sourceLink: 'Source',
+    privacyTitle: 'Privacy',
+    privacy: 'You play as a guest with no account, or with Google if you prefer. We store only the name and picture you choose and the game state inside the room, and only room members can see a room.',
+    creditsTitle: 'Credits',
+    credits: [
+      ['Zodiac pictures from Microsoft Fluent Emoji, MIT License.', 'https://github.com/microsoft/fluentui-emoji'],
+      ['Somar Sans and Somar Rounded typefaces by Baianat.', 'https://www.behance.net/gallery/113169369/Somar-Sans-Typeface'],
+      ['The code is open source under the MIT License.', 'https://github.com/yrewke/social-games'],
+    ],
+    by: 'Built by Ahmed Modwi under IREWAK.',
+    back: 'Back to home',
+  },
+}[lang];
+---
+
+<main class="irewak-shell irewak-section irewak-stack">
+  <a href={home} class="self-start text-sm">{copy.back}</a>
+  <h1>{copy.title}</h1>
+  <p>{copy.lead}</p>
+
+  <section class="irewak-stack" aria-labelledby="how">
+    <h2 id="how">{copy.howTitle}</h2>
+    <ol class="irewak-stack list-decimal ps-6">
+      {copy.how.map((step) => <li>{step}</li>)}
+    </ol>
+    <h3>{copy.oneTitle}</h3>
+    <p>{copy.one}</p>
+  </section>
+
+  <section id="packs" class="irewak-stack" aria-labelledby="packs-title">
+    <h2 id="packs-title">{copy.packsTitle}</h2>
+    <p>{copy.packsLead}</p>
+    {PACKS.map((p) => (
+      <article class="irewak-stack">
+        <h3>{p.title[lang]}</h3>
+        <p class="text-sm">{p.mode === 'ordered' ? copy.ordered : copy.shuffle} · {p.questions.length} {copy.questions}</p>
+        {p.description && <p>{p.description[lang]}</p>}
+        {p.source && (
+          <p class="text-sm">
+            {p.source.text[lang]}
+            {p.source.url && <> <a href={p.source.url} rel="noopener">{copy.sourceLink}</a></>}
+          </p>
+        )}
+      </article>
+    ))}
+  </section>
+
+  <section class="irewak-stack" aria-labelledby="privacy">
+    <h2 id="privacy">{copy.privacyTitle}</h2>
+    <p>{copy.privacy}</p>
+  </section>
+
+  <section class="irewak-stack" aria-labelledby="credits">
+    <h2 id="credits">{copy.creditsTitle}</h2>
+    <ul class="irewak-stack">
+      {copy.credits.map(([text, href]) => <li><a href={href} rel="noopener">{text}</a></li>)}
+    </ul>
+    <p class="text-sm">{copy.by}</p>
+  </section>
+</main>

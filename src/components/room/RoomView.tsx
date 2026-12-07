@@ -1,4 +1,3 @@
-import type { Pack } from '../../game/engine';
 import { useRoomGame } from '../../hooks/useRoomGame';
 import { useLang } from '../../i18n/LangContext';
 import { roomLink } from '../../services/rooms';
@@ -9,9 +8,9 @@ import { JoinRequests } from './JoinRequests';
 import { Lobby } from './Lobby';
 
 /** One online room, from the door to the last card. */
-export function RoomView({ roomId, uid, pack }: { roomId: string; uid: string; pack: Pack }) {
+export function RoomView({ roomId, uid }: { roomId: string; uid: string }) {
   const { t } = useLang();
-  const r = useRoomGame(roomId, uid, pack);
+  const r = useRoomGame(roomId, uid);
 
   if (r.status === 'loading') return <StatusMessage>{t('loading')}</StatusMessage>;
   if (r.status === 'notFound') return <StatusMessage action={{ label: t('newRoom'), href: '/room/' }}>{t('roomNotFound')}</StatusMessage>;

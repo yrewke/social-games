@@ -16,6 +16,10 @@ export interface Pack {
   schemaVersion: 1;
   id: string;
   title: Text;
+  description?: Text;
+  /** Where the questions come from; shown on the About page and the pack picker. */
+  source?: { text: Text; url?: string };
+  /** shuffle: players pick any card. ordered: a journey, revealed in sequence. */
   mode: 'shuffle' | 'ordered';
   questions: Question[];
 }

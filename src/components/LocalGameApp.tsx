@@ -1,15 +1,20 @@
-import packJson from '../content/packs/friends-starter.json';
-import type { Pack } from '../game/engine';
+import { useState } from 'react';
+import { getPack, PACKS } from '../content/packs';
 import { useLocalGame } from '../hooks/useLocalGame';
 import { LangProvider } from '../i18n/LangContext';
 import { AppShell } from './app/AppShell';
 import { GameScreen } from './game/GameScreen';
-
-const pack = packJson as Pack;
+import { PackPicker } from './game/PackPicker';
 
 function LocalGame() {
-  const game = useLocalGame(pack);
-  return <GameScreen game={game} />;
+  const [packId, setPackId] = useState(PACKS[0].id);
+  const game = useLocalGame(getPack(packId));
+  return (
+    <div className="flex flex-1 flex-col gap-8">
+      {!game.state && <PackPicker value={packId} onChange={setPackId} />}
+      <GameScreen game={game} />
+    </div>
+  );
 }
 
 /** Island entry point: one device, everyone passes the phone. */

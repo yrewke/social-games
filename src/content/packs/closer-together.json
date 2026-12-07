@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "id": "closer-together",
+  "title": {
+    "en": "Closer together",
+    "ar": "أقرب معًا"
+  },
+  "description": {
+    "en": "36 questions in three rounds, from light to deep. Cards are revealed in order.",
+    "ar": "36 سؤالًا في ثلاث جولات، من الخفيف إلى العميق. تُكشف البطاقات بالترتيب."
+  },
+  "source": {
+    "text": {
+      "en": "Original questions following the three-round method of Aron et al. (1997), \"The experimental generation of interpersonal closeness\", Personality and Social Psychology Bulletin 23(4).",
+      "ar": "أسئلة من تأليفنا تتبع منهج الجولات الثلاث في دراسة آرون وزملائه (1997) «التوليد التجريبي للتقارب بين الأشخاص»، مجلة Personality and Social Psychology Bulletin، المجلد 23، العدد 4."
+    },
+    "url": "https://doi.org/10.1177/0146167297234003"
+  },
+  "mode": "ordered",
+  "questions": [
+    {
+      "id": "cl-001",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "If you could spend one ordinary day in any city in the world, which city would it be and what would you do?",
+        "ar": "لو استطعت أن تقضي يومًا عاديًا في أي مدينة في العالم، فأي مدينة تختار، وماذا تفعل فيها؟"
+      }
+    },
+    {
+      "id": "cl-002",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "Which person, living or from history, would you most like to talk with for an hour, and why?",
+        "ar": "من الشخص الذي تتمنى أن تحادثه ساعة كاملة، حيًّا كان أو من التاريخ؟ ولماذا؟"
+      }
+    },
+    {
+      "id": "cl-003",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "What small thing made you smile this week?",
+        "ar": "ما الشيء الصغير الذي جعلك تبتسم هذا الأسبوع؟"
+      }
+    },
+    {
+      "id": "cl-004",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "Which skill would you love to learn overnight?",
+        "ar": "ما المهارة التي تتمنى لو تتعلمها في ليلة واحدة؟"
+      }
+    },
+    {
+      "id": "cl-005",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "Describe your perfect weekend morning.",
+        "ar": "صِف صباح عطلتك المثالي."
+      }
+    },
+    {
+      "id": "cl-006",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "Which song or sound lifts your mood straight away?",
+        "ar": "ما الأغنية أو الصوت الذي يرفع مزاجك فورًا؟"
+      }
+    },
+    {
+      "id": "cl-007",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "What was your favourite game or pastime as a child?",
+        "ar": "ما لعبتك أو هوايتك المفضلة في طفولتك؟"
+      }
+    },
+    {
+      "id": "cl-008",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "If every day had one extra hour, how would you spend it?",
+        "ar": "لو أُضيفت إلى يومك ساعة كل يوم، فكيف تقضيها؟"
+      }
+    },
+    {
+      "id": "cl-009",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "What are you looking forward to this month?",
+        "ar": "ما الذي تنتظره بشوق هذا الشهر؟"
+      }
+    },
+    {
+      "id": "cl-010",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "Which dish takes you back home the moment you taste it?",
+        "ar": "ما الطبق الذي يعيدك إلى البيت بمجرد أن تتذوقه؟"
+      }
+    },
+    {
+      "id": "cl-011",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "Who last made you laugh until it hurt, and what happened?",
+        "ar": "من آخر شخص أضحكك حتى آلمك الضحك؟ وماذا حدث؟"
+      }
+    },
+    {
+      "id": "cl-012",
+      "category": "closeness",
+      "intensity": "light",
+      "text": {
+        "en": "Name one thing you think you and {playerB} have in common.",
+        "ar": "اذكر شيئًا تظن أنه مشترك بينك وبين {playerB}."
+      },
+      "minPlayers": 2
+    },
+    {
+      "id": "cl-013",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "What achievement are you quietly proud of?",
+        "ar": "ما الإنجاز الذي تفخر به في صمت؟"
+      }
+    },
+    {
+      "id": "cl-014",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "Which belief from your childhood has changed as you grew up?",
+        "ar": "ما الفكرة التي آمنت بها في طفولتك ثم تغيرت حين كبرت؟"
+      }
+    },
+    {
+      "id": "cl-015",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "What does friendship mean to you, in one sentence?",
+        "ar": "ماذا تعني لك الصداقة في جملة واحدة؟"
+      }
+    },
+    {
+      "id": "cl-016",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "Which memory do you return to when you need comfort?",
+        "ar": "ما الذكرى التي تعود إليها حين تحتاج إلى الطمأنينة؟"
+      }
+    },
+    {
+      "id": "cl-017",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "What have you wanted to do for a long time but keep postponing? What stops you?",
+        "ar": "ما الشيء الذي تريد فعله منذ زمن وما زلت تؤجله؟ وما الذي يمنعك؟"
+      }
+    },
+    {
+      "id": "cl-018",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "Which quality do you value most in the people close to you?",
+        "ar": "ما الصفة التي تقدّرها أكثر من غيرها في المقربين منك؟"
+      }
+    },
+    {
+      "id": "cl-019",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "How has your family shaped the person you are today?",
+        "ar": "كيف أسهمت عائلتك في تكوين الشخص الذي أنت عليه اليوم؟"
+      }
+    },
+    {
+      "id": "cl-020",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "What would you like your friends to remember you for?",
+        "ar": "بماذا تحب أن يتذكرك أصدقاؤك؟"
+      }
+    },
+    {
+      "id": "cl-021",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "When did you last feel completely at peace?",
+        "ar": "متى شعرت آخر مرة بسلام داخلي تام؟"
+      }
+    },
+    {
+      "id": "cl-022",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "What lesson did you learn the hard way?",
+        "ar": "ما الدرس الذي تعلمته بالطريقة الصعبة؟"
+      }
+    },
+    {
+      "id": "cl-023",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "If you could ask your future self one question, what would it be?",
+        "ar": "لو استطعت أن تسأل نفسك في المستقبل سؤالًا واحدًا، فماذا تسأل؟"
+      }
+    },
+    {
+      "id": "cl-024",
+      "category": "closeness",
+      "intensity": "medium",
+      "text": {
+        "en": "Tell {playerB} one thing you appreciate about them.",
+        "ar": "أخبر {playerB} بشيء واحد تقدّره فيه."
+      },
+      "minPlayers": 2
+    },
+    {
+      "id": "cl-025",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "What do you find hard to ask other people for?",
+        "ar": "ما الشيء الذي يصعب عليك أن تطلبه من الآخرين؟"
+      }
+    },
+    {
+      "id": "cl-026",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "When did you last cry, or come close to it, and why?",
+        "ar": "متى بكيت آخر مرة، أو كدت تبكي؟ ولماذا؟"
+      }
+    },
+    {
+      "id": "cl-027",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "Which fear has held you back the most?",
+        "ar": "ما الخوف الذي أعاقك أكثر من غيره؟"
+      }
+    },
+    {
+      "id": "cl-028",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "If today were your last day, what would you regret not having told someone?",
+        "ar": "لو كان اليوم آخر أيامك، فما الشيء الذي ستندم لأنك لم تقله لأحد؟"
+      }
+    },
+    {
+      "id": "cl-029",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "Which moment changed the direction of your life?",
+        "ar": "ما اللحظة التي غيّرت مسار حياتك؟"
+      }
+    },
+    {
+      "id": "cl-030",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "What does a meaningful life look like to you?",
+        "ar": "كيف تبدو لك الحياة ذات المعنى؟"
+      }
+    },
+    {
+      "id": "cl-031",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "What do you wish people understood about you without you having to explain it?",
+        "ar": "ما الذي تتمنى أن يفهمه الناس عنك دون أن تضطر إلى شرحه؟"
+      }
+    },
+    {
+      "id": "cl-032",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "Who has helped you more than they probably realise?",
+        "ar": "من الشخص الذي ساعدك أكثر مما يدرك على الأرجح؟"
+      }
+    },
+    {
+      "id": "cl-033",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "Which subject is too serious for you to joke about, and why?",
+        "ar": "ما الموضوع الذي تراه أجدّ من أن تمزح فيه؟ ولماذا؟"
+      }
+    },
+    {
+      "id": "cl-034",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "Share a hope you rarely say out loud.",
+        "ar": "شارِك أمنية نادرًا ما تقولها بصوت عالٍ."
+      }
+    },
+    {
+      "id": "cl-035",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "Ask the group for advice on something real you are facing right now.",
+        "ar": "اطلب من المجموعة نصيحة في أمر حقيقي تواجهه الآن."
+      }
+    },
+    {
+      "id": "cl-036",
+      "category": "closeness",
+      "intensity": "deep",
+      "text": {
+        "en": "Tell {playerB} what you have learned about them during this game.",
+        "ar": "أخبر {playerB} بما عرفته عنه خلال هذه اللعبة."
+      },
+      "minPlayers": 2
+    }
+  ]
+}

@@ -13,6 +13,7 @@ const copy = {
     lead: 'لعبة أسئلة للأصدقاء. يقلب كل لاعب بطاقة في دوره، ويتحاور الجميع.',
     create: 'أنشئ غرفة',
     onePhone: 'العب على هاتف واحد',
+    about: { label: 'عن اللعبة ومصادر الأسئلة', href: '/about/' },
     other: { label: 'English', href: '/en/' },
   },
   en: {
@@ -20,6 +21,7 @@ const copy = {
     lead: 'A question game for friends. Each player turns a card on their turn, and everyone talks.',
     create: 'Create room',
     onePhone: 'Play on one phone',
+    about: { label: 'About the game and its questions', href: '/en/about/' },
     other: { label: 'العربية', href: '/' },
   },
 }[lang];
@@ -33,4 +35,5 @@ const copy = {
     <a href="/room/" class="irewak-action irewak-action--horizontal irewak-action--attention">{copy.create}</a>
     <a href="/play/">{copy.onePhone}</a>
   </div>
+  <a href={copy.about.href} class="text-sm">{copy.about.label}</a>
 </main>

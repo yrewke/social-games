@@ -5,6 +5,16 @@
     "en": "Friends starter",
     "ar": "بداية الأصدقاء"
   },
+  "description": {
+    "en": "Light, funny and personal questions. Pick any card you like.",
+    "ar": "أسئلة خفيفة وطريفة وشخصية. اختر أي بطاقة تشاء."
+  },
+  "source": {
+    "text": {
+      "en": "Written for Social Games.",
+      "ar": "كُتبت خصيصًا لألعاب اجتماعية."
+    }
+  },
   "mode": "shuffle",
   "questions": [
     {
