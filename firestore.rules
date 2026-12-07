@@ -11,6 +11,11 @@ service cloud.firestore {
     function validName(n) { return n is string && n.size() >= 1 && n.size() <= 24; }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
     function stamped() { return request.resource.data.updatedAt == request.time; }
+    // A zodiac animal, or a Google profile photo. Nothing else may be shown as a picture.
+    function validAvatar(a) {
+      return a is string && (a in ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig']
+        || (a.size() <= 400 && a.matches('https://lh3[.]googleusercontent[.]com/[A-Za-z0-9_=/.-]+')));
+    }
 
     match /rooms/{roomId} {
       function room() { return resource.data; }
@@ -18,6 +23,11 @@ service cloud.firestore {
       function isMember() { return signedIn() && uid() in room().members; }
       function nextRevision() { return next().revision == room().revision + 1; }
       function currentPlayer() { return room().order[room().turn]; }
+      function avatars() { return room().get('avatars', {}); }
+      // Only `who` gets a picture, and it must be a valid one.
+      function avatarAddedFor(who) {
+        return next().avatars.diff(avatars()).affectedKeys().hasOnly([who]) && validAvatar(next().avatars[who]);
+      }
       function sameOrderSet() { return next().order.size() == room().order.size() && next().order.hasAll(room().order); }
       // Turn clocks run on server time only: a client cannot pick its own deadline.
       function turnStampedNow() { return next().turnStartedAt == request.time; }
@@ -30,10 +40,11 @@ service cloud.firestore {
       allow read: if isMember();
 
       allow create: if signedIn()
-        && next().keys().hasOnly(['name', 'lang', 'packId', 'ordered', 'creator', 'members', 'order', 'turn', 'phase',
+        && next().keys().hasOnly(['name', 'lang', 'packId', 'ordered', 'creator', 'members', 'avatars', 'order', 'turn', 'phase',
                                   'used', 'revealed', 'revision', 'turnSeconds', 'turnStartedAt', 'lastAdmitted', 'createdAt', 'updatedAt'])
         && next().creator == uid()
         && next().members.keys().hasOnly([uid()]) && validName(next().members[uid()])
+        && next().avatars.keys().hasOnly([uid()]) && validAvatar(next().avatars[uid()])
         && next().order == [uid()]
         && next().phase == 'lobby' && next().turn == 0 && next().used == [] && next().revealed == null
         && next().revision == 0 && next().turnStartedAt == null && next().lastAdmitted == null
@@ -46,8 +57,9 @@ service cloud.firestore {
       // checked field by field: only my own entry, appended to the order.
       function lobbyJoin() {
         return signedIn() && room().phase == 'lobby' && !(uid() in room().members)
-          && changed().hasOnly(['members', 'order', 'revision', 'updatedAt'])
+          && changed().hasOnly(['members', 'avatars', 'order', 'revision', 'updatedAt'])
           && next().members.diff(room().members).affectedKeys().hasOnly([uid()])
+          && avatarAddedFor(uid())
           && validName(next().members[uid()])
           && next().order == room().order.concat([uid()])
           && nextRevision() && stamped()
@@ -58,11 +70,12 @@ service cloud.firestore {
       function approveJoin() {
         let newcomer = next().lastAdmitted;
         return isMember() && room().phase in ['choosing', 'revealed']
-          && changed().hasOnly(['members', 'order', 'revision', 'lastAdmitted', 'updatedAt'])
+          && changed().hasOnly(['members', 'avatars', 'order', 'revision', 'lastAdmitted', 'updatedAt'])
           && !(newcomer in room().members)
           && exists(/databases/$(database)/documents/rooms/$(roomId)/joinRequests/$(newcomer))
           && next().members.diff(room().members).affectedKeys().hasOnly([newcomer])
           && validName(next().members[newcomer])
+          && (!('avatars' in changed()) || avatarAddedFor(newcomer))
           && next().order == room().order.concat([newcomer])
           && nextRevision() && stamped();
       }
@@ -122,7 +135,8 @@ service cloud.firestore {
         allow create: if signedIn() && uid() == requestUid
           && !(uid() in theRoom().members)
           && theRoom().phase in ['choosing', 'revealed']
-          && request.resource.data.keys().hasOnly(['name', 'status', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['name', 'avatar', 'status', 'createdAt'])
+          && (!('avatar' in request.resource.data) || validAvatar(request.resource.data.avatar))
           && validName(request.resource.data.name)
           && request.resource.data.status == 'pending'
           && request.resource.data.createdAt == request.time;

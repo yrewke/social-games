@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import type { Pack } from '../../game/engine';
+import { useSavedAvatar } from '../../hooks/useSavedAvatar';
 import { useSavedName } from '../../hooks/useSavedName';
 import { useLang } from '../../i18n/LangContext';
 import { createRoom, DEFAULT_TURN_SECONDS } from '../../services/rooms';
+import { AvatarPicker } from '../ui/AvatarPicker';
 import { StoneButton } from '../ui/StoneButton';
 import { TextField } from '../ui/TextField';
 
@@ -11,6 +13,7 @@ const TIMER_CHOICES = [0, 180, 300, 600];
 export function CreateRoom({ uid, pack, onCreated }: { uid: string; pack: Pack; onCreated: (roomId: string) => void }) {
   const { t, lang } = useLang();
   const [name, setName] = useSavedName();
+  const [avatar, setAvatar] = useSavedAvatar();
   const [roomName, setRoomName] = useState('');
   const [turnSeconds, setTurnSeconds] = useState(DEFAULT_TURN_SECONDS);
   const [busy, setBusy] = useState(false);
@@ -20,7 +23,7 @@ export function CreateRoom({ uid, pack, onCreated }: { uid: string; pack: Pack; 
     setBusy(true);
     setFailed(false);
     try {
-      onCreated(await createRoom({ uid, playerName: name, roomName, lang, pack, turnSeconds }));
+      onCreated(await createRoom({ uid, playerName: name, avatar, roomName, lang, pack, turnSeconds }));
     } catch {
       setFailed(true);
       setBusy(false);
@@ -30,6 +33,7 @@ export function CreateRoom({ uid, pack, onCreated }: { uid: string; pack: Pack; 
   return (
     <form className="flex flex-col gap-6" onSubmit={(e) => { e.preventDefault(); submit(); }}>
       <TextField label={t('yourName')} value={name} maxLength={24} required onChange={(e) => setName(e.target.value)} autoComplete="nickname" />
+      <AvatarPicker value={avatar} onChange={setAvatar} />
       <TextField label={t('roomName')} value={roomName} maxLength={40} onChange={(e) => setRoomName(e.target.value)} />
 
       <fieldset className="flex flex-col gap-2">

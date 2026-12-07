@@ -25,7 +25,7 @@ export function GameScreen({ game }: { game: GameController }) {
 
   return (
     <section className="flex flex-1 flex-col gap-8">
-      <TurnHeader playerName={currentPlayer(s)?.name ?? ''} cardsLeft={left.length} />
+      <TurnHeader playerName={currentPlayer(s)?.name ?? ''} avatar={currentPlayer(s)?.avatar} cardsLeft={left.length} />
       {game.deadline && <TurnTimer deadline={game.deadline} />}
 
       {revealed ? (

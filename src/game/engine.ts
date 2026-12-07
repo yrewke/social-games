@@ -23,6 +23,8 @@ export interface Pack {
 export interface Player {
   id: string;
   name: string;
+  /** Zodiac id or Google photo URL; see lib/avatars. */
+  avatar?: string;
 }
 
 export type Phase = 'lobby' | 'choosing' | 'revealed' | 'finished';

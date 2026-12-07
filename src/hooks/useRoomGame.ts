@@ -93,16 +93,16 @@ export function useRoomGame(roomId: string, uid: string, pack: Pack) {
   };
 
   /** Joins the lobby, or asks to join when the game has already started. */
-  const join = async (name: string) => {
+  const join = async (name: string, avatar: string) => {
     setError(null);
     try {
-      await joinLobby(roomId, uid, name);
+      await joinLobby(roomId, uid, name, avatar);
       setAttempt((n) => n + 1);
     } catch (e) {
       if (!(e instanceof FirebaseError)) throw e;
       if (e.code === 'not-found') return setStatus('notFound');
       try {
-        await requestToJoin(roomId, uid, name);
+        await requestToJoin(roomId, uid, name, avatar);
         setStatus('requested');
         setAttempt((n) => n + 1);
       } catch (e2) {

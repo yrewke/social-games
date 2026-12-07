@@ -21,6 +21,7 @@ export interface RoomDoc {
   ordered: boolean;
   creator: string; // metadata only; grants no extra rights
   members: Record<string, string>; // uid -> display name
+  avatars?: Record<string, string>; // uid -> zodiac id or Google photo URL
   order: string[];
   turn: number;
   phase: Phase;
@@ -39,6 +40,7 @@ export interface RoomDoc {
 export interface JoinRequest {
   uid: string;
   name: string;
+  avatar?: string;
   status: 'pending' | 'approved';
 }
 
@@ -51,7 +53,7 @@ export const cleanName = (name: string) => name.trim().slice(0, NAME_MAX);
 export function toState(room: RoomDoc, deck: Question[]): GameState {
   return {
     phase: room.phase,
-    players: room.order.map((id) => ({ id, name: room.members[id] ?? '?' })),
+    players: room.order.map((id) => ({ id, name: room.members[id] ?? '?', avatar: room.avatars?.[id] })),
     order: room.order,
     turn: room.turn,
     deck,
@@ -72,7 +74,7 @@ export function serverDeadline(room: RoomDoc): number | null {
 }
 
 /** Creates the room and its immutable deck in one batch. Returns the room id. */
-export async function createRoom(opts: { uid: string; playerName: string; roomName: string; lang: Lang; pack: Pack; turnSeconds: number }): Promise<string> {
+export async function createRoom(opts: { uid: string; playerName: string; avatar: string; roomName: string; lang: Lang; pack: Pack; turnSeconds: number }): Promise<string> {
   const roomId = randomId();
   const room: Omit<RoomDoc, 'createdAt' | 'updatedAt'> & { createdAt: unknown; updatedAt: unknown } = {
     name: opts.roomName.trim().slice(0, 40),
@@ -81,6 +83,7 @@ export async function createRoom(opts: { uid: string; playerName: string; roomNa
     ordered: opts.pack.mode === 'ordered',
     creator: opts.uid,
     members: { [opts.uid]: cleanName(opts.playerName) },
+    avatars: { [opts.uid]: opts.avatar },
     order: [opts.uid],
     turn: 0,
     phase: 'lobby',
@@ -101,9 +104,10 @@ export async function createRoom(opts: { uid: string; playerName: string; roomNa
 }
 
 /** Joins a room that has not started, without reading it first (non-members cannot read). */
-export function joinLobby(roomId: string, uid: string, name: string) {
+export function joinLobby(roomId: string, uid: string, name: string, avatar: string) {
   return updateDoc(roomRef(roomId), {
     [`members.${uid}`]: cleanName(name),
+    [`avatars.${uid}`]: avatar,
     order: arrayUnion(uid),
     revision: increment(1),
     updatedAt: serverTimestamp(),
@@ -111,8 +115,8 @@ export function joinLobby(roomId: string, uid: string, name: string) {
 }
 
 /** After the game starts, a newcomer asks; any member may approve. */
-export function requestToJoin(roomId: string, uid: string, name: string) {
-  return setDoc(requestRef(roomId, uid), { name: cleanName(name), status: 'pending', createdAt: serverTimestamp() });
+export function requestToJoin(roomId: string, uid: string, name: string, avatar: string) {
+  return setDoc(requestRef(roomId, uid), { name: cleanName(name), avatar, status: 'pending', createdAt: serverTimestamp() });
 }
 
 export function watchMyRequest(roomId: string, uid: string, onChange: (status: JoinRequest['status'] | null) => void): Unsubscribe {
@@ -121,7 +125,7 @@ export function watchMyRequest(roomId: string, uid: string, onChange: (status: J
 
 export function watchRequests(roomId: string, onChange: (requests: JoinRequest[]) => void): Unsubscribe {
   return onSnapshot(collection(db, 'rooms', roomId, 'joinRequests'), (snap) =>
-    onChange(snap.docs.map((d) => ({ uid: d.id, name: d.data().name, status: d.data().status }))));
+    onChange(snap.docs.map((d) => ({ uid: d.id, name: d.data().name, avatar: d.data().avatar, status: d.data().status }))));
 }
 
 /** `fresh` marks a committed server version, as opposed to a cached or local one. */
@@ -167,6 +171,7 @@ export async function applyAction(roomId: string, deck: Question[], action: Acti
     else if (turnBegins(room, next)) patch.turnStartedAt = serverTimestamp();
     if (action.type === 'join') {
       patch.members = { ...room.members, [action.player.id]: action.player.name };
+      if (action.player.avatar) patch.avatars = { ...room.avatars, [action.player.id]: action.player.avatar };
       patch.lastAdmitted = action.player.id;
       tx.update(requestRef(roomId, action.player.id), { status: 'approved' });
     }
@@ -176,7 +181,7 @@ export async function applyAction(roomId: string, deck: Question[], action: Acti
 }
 
 export const approveRequest = (roomId: string, deck: Question[], request: JoinRequest) =>
-  applyAction(roomId, deck, { type: 'join', player: { id: request.uid, name: request.name } });
+  applyAction(roomId, deck, { type: 'join', player: { id: request.uid, name: request.name, avatar: request.avatar } });
 
 export function roomLink(roomId: string): string {
   return `${location.origin}/room/#${roomId}`;
