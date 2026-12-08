@@ -135,7 +135,7 @@ export function useRoomGame(roomId: string, uid: string) {
     },
     next: () => run({ type: 'next' }),
     end: () => run({ type: 'end' }),
-    reset: () => { location.href = '/room/'; },
+    reset: () => { if (typeof location !== 'undefined') location.href = '/room/'; },
   };
 
   const pending = requests.filter((r) => r.status === 'pending' && !(room && r.uid in room.members));

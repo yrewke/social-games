@@ -140,11 +140,11 @@ export function watchRoom(roomId: string, onChange: (room: RoomDoc | null, fresh
 /** The deck never changes, so it is read once and cached for reconnects. */
 export async function loadDeck(roomId: string): Promise<Question[]> {
   const key = `qgames.deck.${roomId}`;
-  const cached = sessionStorage.getItem(key);
+  const cached = typeof sessionStorage === 'undefined' ? null : sessionStorage.getItem(key);
   if (cached) return JSON.parse(cached);
   const snap = await getDoc(deckRef(roomId));
   const questions = (snap.data()?.questions ?? []) as Question[];
-  sessionStorage.setItem(key, JSON.stringify(questions));
+  if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(key, JSON.stringify(questions));
   return questions;
 }
 
