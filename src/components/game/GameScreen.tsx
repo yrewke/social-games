@@ -68,7 +68,7 @@ export function GameScreen({ game }: { game: GameController }) {
 
       {!game.canAct && game.canSkip && <StoneButton onClick={game.next}>{t('skipTurn')}</StoneButton>}
 
-      {game.skipVote && <div className="skip-vote">
+      {game.skipVote && !game.canAct && <div className="skip-vote">
         <p className="text-sm text-ink-muted" role="status">{t('skipVotes')}: <bdi dir="ltr">{game.skipVote.count} / {game.skipVote.required}</bdi></p>
         <QuietButton aria-pressed={game.skipVote.voted} onClick={game.skipVote.toggle}>{game.skipVote.voted ? t('undoSkipVote') : t('voteSkip')}</QuietButton>
         {game.skipVote.ready && <StoneButton onClick={game.skipVote.advance}>{t('skipTurn')}</StoneButton>}

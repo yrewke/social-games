@@ -103,8 +103,9 @@ export const remaining = (s: GameState) =>
 /** The only card an ordered pack allows next, or undefined when any card goes. */
 export const nextOrderedCard = (s: GameState) => (s.ordered ? remaining(s)[0]?.id : undefined);
 
-export const skipVotesRequired = (s: GameState) => Math.floor(s.order.length * 3 / 4) + 1;
-export const skipVoteCount = (s: GameState) => s.order.filter((id) => s.skipVotes?.[id] === true).length;
+// The player being skipped (often offline) has no vote; more than three quarters of the others must agree.
+export const skipVotesRequired = (s: GameState) => Math.floor((s.order.length - 1) * 3 / 4) + 1;
+export const skipVoteCount = (s: GameState) => s.order.filter((id) => id !== currentPlayerId(s) && s.skipVotes?.[id] === true).length;
 export const canSkipByVote = (s: GameState) => skipVoteCount(s) >= skipVotesRequired(s);
 
 /** Returns the same object when an action is not allowed, so callers can detect a no-op. */
@@ -131,7 +132,7 @@ export function reduce(s: GameState, action: Action): GameState {
     }
 
     case 'voteSkip': {
-      if (!['choosing', 'revealed'].includes(s.phase) || !s.order.includes(action.playerId)) return s;
+      if (!['choosing', 'revealed'].includes(s.phase) || !s.order.includes(action.playerId) || action.playerId === currentPlayerId(s)) return s;
       const votes = { ...s.skipVotes };
       if (votes[action.playerId]) delete votes[action.playerId];
       else votes[action.playerId] = true;
