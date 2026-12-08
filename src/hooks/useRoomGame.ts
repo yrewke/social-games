@@ -2,7 +2,7 @@ import { FirebaseError } from 'firebase/app';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameController } from '../game/controller';
 import { getPack } from '../content/packs';
-import { currentPlayerId, remaining, type Action, type Question } from '../game/engine';
+import { canSkipByVote, currentPlayerId, remaining, skipVoteCount, skipVotesRequired, type Action, type Question } from '../game/engine';
 import { serverClockOffset } from '../lib/clock';
 import { randomSeed } from '../lib/random';
 import {
@@ -29,7 +29,7 @@ export function useRoomGame(roomId: string, uid: string) {
   // First guess from the host's Date header, then refined from Firestore's own
   // commit times, which are the clock the security rules actually use.
   const offset = useRef(0);
-  const seenRevision = useRef<number | null>(null);
+  const seenClockEvent = useRef<string | null>(null);
   useEffect(() => { serverClockOffset().then((o) => { offset.current = o; setNow(Date.now()); }); }, []);
 
   // Room state. A permission error means "not a member yet", not a failure.
@@ -39,12 +39,12 @@ export function useRoomGame(roomId: string, uid: string) {
       roomId,
       (snap, fresh) => {
         if (!snap) return setStatus('notFound');
-        // A revision we watched change was committed moments ago, so its
-        // server updatedAt is "now" on the server, give or take latency.
-        if (fresh && snap.updatedAt && seenRevision.current !== null && snap.revision !== seenRevision.current) {
+        // Refine the clock on a turn or phase change, not on frequent votes.
+        const clockEvent = `${snap.phase}:${snap.turn}:${snap.turnStartedAt?.toMillis() ?? ''}`;
+        if (fresh && snap.updatedAt && seenClockEvent.current !== null && clockEvent !== seenClockEvent.current) {
           offset.current = snap.updatedAt.toMillis() - Date.now();
         }
-        if (fresh) seenRevision.current = snap.revision;
+        if (fresh) seenClockEvent.current = clockEvent;
         if (!(uid in snap.members)) return setStatus('outsider');
         setRoom(snap);
         setStatus('member');
@@ -90,7 +90,8 @@ export function useRoomGame(roomId: string, uid: string) {
 
   const run = (action: Action) => {
     if (!deck) return;
-    applyAction(roomId, deck, action).catch((e) => setError(e.message));
+    const expectedTurn = action.type === 'voteSkip' || action.type === 'skipByVote' ? room?.turnStartedAt ?? null : undefined;
+    applyAction(roomId, deck, action, expectedTurn).catch((e) => setError(e.message));
   };
 
   /** Joins the lobby, or asks to join when the game has already started. */
@@ -120,6 +121,12 @@ export function useRoomGame(roomId: string, uid: string) {
     canAct: myTurn,
     canSkip: !myTurn && deadline !== null && now > deadline,
     deadline,
+    skipVote: state ? {
+      count: skipVoteCount(state), required: skipVotesRequired(state),
+      voted: state.skipVotes?.[uid] === true, ready: canSkipByVote(state),
+      toggle: () => run({ type: 'voteSkip', playerId: uid }),
+      advance: () => run({ type: 'skipByVote', playerId: uid }),
+    } : undefined,
     start: () => run({ type: 'start', seed: randomSeed() }),
     reveal: (questionId) => run({ type: 'reveal', questionId, seed: randomSeed() }),
     revealRandom: () => {

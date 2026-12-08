@@ -9,21 +9,26 @@ export function AvatarPicker({ value, onChange }: { value: string; onChange: (av
   const photo = auth.currentUser?.photoURL;
   const options = [...(photo ? [photo] : []), ...ZODIAC.map((z) => z.id)];
   return (
-    <fieldset className="flex flex-col gap-2">
+    <fieldset className="avatar-picker">
       <legend className="mb-2 text-sm text-ink-muted">{t('pickAvatar')}</legend>
-      <div className="grid grid-cols-5 gap-2 sm:grid-cols-7">
+      <details>
+        <summary className="avatar-summary"><Avatar avatar={value} name="" size={64} /><span>{avatarLabel(value, lang) || t('googlePhoto')}<span className="avatar-change">{t('changeAvatar')}</span></span></summary>
+      <div className="avatar-options">
         {options.map((a) => (
           <label
             key={a}
             title={avatarLabel(a, lang) || t('googlePhoto')}
-            className={`grid cursor-pointer place-items-center rounded-full p-1 ${value === a ? 'bg-active' : ''}`}
+            className={`avatar-option ${value === a ? 'is-selected' : ''}`}
           >
             <input type="radio" name="avatar" className="sr-only" checked={value === a} onChange={() => onChange(a)}
               aria-label={avatarLabel(a, lang) || t('googlePhoto')} />
             <Avatar avatar={a} name="" size={48} />
+            <span>{avatarLabel(a, lang) || t('googlePhoto')}</span>
+            {value === a && <span className="sr-only">{t('selected')}</span>}
           </label>
         ))}
       </div>
+      </details>
     </fieldset>
   );
 }

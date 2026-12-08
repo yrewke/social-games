@@ -11,12 +11,15 @@ export function JoinForm({ onJoin }: { onJoin: (name: string, avatar: string) =>
   const [name, setName] = useSavedName();
   const [avatar, setAvatar] = useSavedAvatar();
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={async (e) => { e.preventDefault(); setBusy(true); await onJoin(name, avatar); setBusy(false); }}>
+    <form className="join-form" aria-busy={busy} onSubmit={async (e) => { e.preventDefault(); if (busy || !name.trim()) return; setBusy(true); setFailed(false); try { await onJoin(name, avatar); } catch { setFailed(true); } finally { setBusy(false); } }}>
+      <h1>{t('joinTitle')}</h1>
       <TextField label={t('yourName')} value={name} maxLength={24} required onChange={(e) => setName(e.target.value)} autoComplete="nickname" />
       <AvatarPicker value={avatar} onChange={setAvatar} />
-      <StoneButton type="submit" tone="attention" disabled={busy || !name.trim()}>{t('joinRoom')}</StoneButton>
+      <StoneButton type="submit" tone="attention" disabled={busy || !name.trim()}>{busy ? t('working') : t('joinRoom')}</StoneButton>
+      {failed && <p role="alert" className="text-red-500">{t('somethingWrong')}</p>}
     </form>
   );
 }

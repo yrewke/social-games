@@ -9,6 +9,7 @@ export interface GameController {
   canAct: boolean;
   /** Set when the turn has run out and anyone may move it on. */
   canSkip?: boolean;
+  skipVote?: { count: number; required: number; voted: boolean; ready: boolean; toggle: () => void; advance: () => void };
   /** Turn deadline in epoch ms, when the room uses a turn timer. */
   deadline?: number | null;
   start: (players: Player[]) => void;

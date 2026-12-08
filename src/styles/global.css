@@ -2,3 +2,171 @@
 @import './irewak/fonts.css';
 @import './irewak/tokens.css';
 @import './irewak/foundation.css';
+
+/* A shared table, rather than a phone-sized frame. Brand values remain in irewak/. */
+body { min-inline-size: 320px; }
+button, input, summary { -webkit-tap-highlight-color: transparent; }
+input { caret-color: var(--irewak-color-focus); }
+input[type="radio"] { accent-color: var(--irewak-brand-teal); inline-size: 20px; block-size: 20px; flex: none; }
+button, summary, label, a { touch-action: manipulation; }
+strong { font-weight: inherit; }
+.irewak-action { font-size: 15px; font-weight: var(--irewak-weight-small); }
+.irewak-action--attention { border-color: var(--irewak-ink-dark-muted); }
+.app-shell input:not([type="radio"]) { border-color: var(--irewak-color-ink-muted); text-align: center; }
+.app-shell .text-red-500 { color: var(--color-red-700); }
+[data-theme="dark"] .app-shell .text-red-500 { color: var(--color-red-400); }
+.app-shell, .landing-page, .about-page { text-align: center; }
+.app-shell { inline-size: min(100%, 1280px); margin-inline: auto; min-block-size: 100dvh; padding: 24px 32px 0; display: flex; flex-direction: column; gap: 48px; }
+.app-shell p, .landing-page p, .about-page p { margin-inline: auto; }
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.app-title { font-family: var(--irewak-font-heading); font-size: 28px; font-weight: var(--irewak-weight-heading); color: var(--irewak-color-ink); text-decoration: none; }
+.app-main { display: flex; flex: 1; flex-direction: column; min-inline-size: 0; }
+.site-footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding-block: 24px; color: var(--irewak-color-ink-muted); font-size: 14px; font-weight: var(--irewak-weight-small); }
+.site-footer a { margin-inline-start: 16px; }
+.static-footer { margin-block-start: auto; }
+body:has(.landing-page), body:has(.about-page) { display: flex; flex-direction: column; min-block-size: 100dvh; }
+.setup-intro { grid-column: 1 / -1; margin-inline: auto; margin-block-end: 16px; }
+.setup-intro h1, h1.setup-intro, .join-form h1 { font-size: 48px; }
+.setup-intro p { margin-block-start: 16px; color: var(--irewak-color-ink-muted); }
+.local-game { display: flex; flex-direction: column; flex: 1; }
+.local-setup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 80px; align-content: start; align-items: start; padding-block: 24px 48px; }
+.player-setup { display: flex; flex-direction: column; gap: 32px; }
+.player-setup form { align-items: center; }
+.player-setup input { inline-size: 100%; }
+.room-setup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 80px; align-items: start; padding-block: 16px 48px; }
+.identity-fields, .room-options { display: flex; flex-direction: column; gap: 32px; min-inline-size: 0; }
+.identity-fields input { text-align: center; }
+.setup-submit { grid-column: 1 / -1; display: flex; justify-content: center; }
+.room-options fieldset > div { justify-content: center; }
+.room-options fieldset:not(.pack-picker) > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.room-options fieldset:not(.pack-picker) label { justify-content: center; }
+.room-options label:has(input:checked) { outline: 2px solid var(--irewak-color-ink); outline-offset: 2px; }
+.room-options label:has(input:focus-visible), label:has(input.sr-only:focus-visible) { outline: 3px solid var(--irewak-color-focus); outline-offset: 4px; }
+.pack-option { display: flex; align-items: center; gap: 16px; padding: 20px 16px; cursor: pointer; border-block-end: 1px solid var(--irewak-color-border); }
+.pack-option.is-selected { background: var(--irewak-color-surface-subtle); }
+.pack-description { display: flex; flex-direction: column; flex: 1; gap: 8px; }
+.pack-picker > a { justify-content: center; }
+.avatar-picker { min-inline-size: 0; }
+.avatar-picker legend { inline-size: 100%; }
+.avatar-summary { display: flex; align-items: center; justify-content: center; gap: 16px; cursor: pointer; min-block-size: 80px; list-style: none; }
+.avatar-summary::-webkit-details-marker { display: none; }
+.avatar-change { display: block; color: var(--irewak-color-link); text-decoration: underline; font-size: 14px; font-weight: var(--irewak-weight-small); }
+.avatar-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; padding-block: 20px; }
+.avatar-option { position: relative; display: flex; flex-direction: column; align-items: center; padding: 8px; gap: 4px; cursor: pointer; border: 2px solid transparent; border-radius: 12px; font-size: 14px; font-weight: var(--irewak-weight-small); }
+.avatar-option.is-selected { border-color: var(--irewak-brand-teal); background: var(--irewak-color-surface-subtle); }
+.avatar-option.is-selected::after { content: ''; inline-size: 8px; block-size: 8px; background: var(--irewak-color-ink); border-radius: 50%; }
+.join-form { inline-size: min(100%, 760px); align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; align-items: start; padding-block: 40px; }
+.join-form h1, .join-form > button, .join-form > p { grid-column: 1 / -1; justify-self: center; }
+.lobby-layout { display: grid; grid-template-columns: 1.15fr 1fr; align-items: start; gap: 48px 80px; padding-block: 32px; }
+.lobby-layout > h2, .lobby-start { grid-column: 1 / -1; justify-self: center; }
+.lobby-layout ul { justify-content: center; }
+.invite-panel { display: flex; flex-direction: column; gap: 16px; min-inline-size: 0; }
+.invite-url { inline-size: 100%; min-block-size: 56px; padding: 12px; border: 1px solid var(--irewak-color-border); background: var(--irewak-color-surface-subtle); color: var(--irewak-color-ink); border-radius: 8px; text-align: center; font-size: 16px; }
+.status-screen { display: flex; flex: 1; min-block-size: 45dvh; padding-block: 64px; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.status-screen > p { font-size: 20px; }
+.game-table { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; flex: 1; align-items: start; padding-block: 24px 48px; }
+.turn-rail { display: flex; flex-direction: column; align-items: center; gap: 24px; position: sticky; inset-block-start: 32px; }
+.turn-rail header { align-items: center; }
+.turn-rail h2 { overflow-wrap: anywhere; }
+.turn-player { font-family: var(--irewak-font-heading); font-weight: var(--irewak-weight-heading); font-size: 32px; overflow-wrap: anywhere; }
+.turn-timer { display: flex; justify-content: center; gap: 12px; font-variant-numeric: tabular-nums; }
+.turn-rail > button { margin-block-start: 32px; }
+.play-area { display: flex; flex-direction: column; align-items: center; gap: 24px; min-inline-size: 0; }
+.card-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; inline-size: 100%; }
+.card-grid li { min-inline-size: 0; perspective: 800px; }
+.card-grid--ordered { grid-template-columns: minmax(0, 200px); justify-content: center; padding-block: 24px; }
+.waiting-player { display: grid; place-items: center; min-block-size: 280px; }
+/* Slate and octagonal cuts echo the supplied talismans. No borrowed glyphs. */
+.talisman-card { position: relative; isolation: isolate; display: grid; place-items: center; inline-size: 100%; aspect-ratio: 3 / 4; background: var(--irewak-ink-dark); color: var(--irewak-brand-sunlight); border: 0; border-radius: 12px; cursor: pointer; transition: transform var(--irewak-motion-fast) var(--irewak-ease), background-color var(--irewak-motion-fast) var(--irewak-ease); }
+.talisman-card::before, .talisman-card::after { content: ''; position: absolute; pointer-events: none; clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%); }
+.talisman-card::before { inset: 13% 14%; background: var(--irewak-ink-dark-muted); }
+.talisman-card::after { inset: calc(13% + 2px) calc(14% + 2px); background: var(--irewak-ink-dark); }
+.talisman-number { position: relative; z-index: 1; font-family: var(--irewak-font-heading); font-size: 32px; font-weight: var(--irewak-weight-heading); transform: rotate(-5deg); text-shadow: 0 -2px var(--irewak-surface-dark); }
+.talisman-card:not(:disabled):hover { transform: translateY(-6px) rotate(-2deg); }
+.talisman-card:active { transform: translateY(-8px) scale(1.04); }
+.talisman-card--picked { transform: translateY(-8px) rotateY(-12deg); }
+.talisman-card:disabled { cursor: default; }
+.talisman-card--used { background: var(--irewak-color-surface-subtle); }
+.talisman-card--used::before, .talisman-card--used::after { display: none; }
+.card-grid--ordered .talisman-card:disabled:not(.talisman-card--used) { opacity: .45; }
+.talisman-card--next { outline: 3px solid var(--irewak-color-focus); outline-offset: 4px; }
+.game-actions { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.mobile-end { display: none; }
+.skip-vote { inline-size: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; margin-block-start: 24px; padding-block-start: 24px; border-block-start: 1px solid var(--irewak-color-border); }
+.skip-vote > p:last-child { flex-basis: 100%; max-inline-size: none; }
+.skip-vote [aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.card-reveal { perspective: 1200px; inline-size: 100%; margin-block: 8px; }
+.card-flip { display: grid; transform-style: preserve-3d; animation: reveal-card var(--irewak-motion-section) var(--irewak-ease) both; }
+.card-flip > * { grid-area: 1 / 1; backface-visibility: hidden; }
+.card-flip-back { cursor: default; aspect-ratio: auto; min-block-size: 320px; }
+.prompt-card { display: flex; align-items: center; justify-content: center; min-block-size: 320px; padding: 48px; border-radius: 12px; background: var(--irewak-brand-sunlight-200); color: var(--irewak-ink-dark); font-family: var(--irewak-font-heading); font-size: 32px; font-weight: var(--irewak-weight-heading); line-height: var(--irewak-leading-heading); transform: rotateY(180deg); overflow-wrap: anywhere; }
+.prompt-card:lang(ar) { line-height: var(--irewak-leading-heading-arabic); }
+@keyframes reveal-card { from { transform: translateY(-12px) rotateY(0); } to { transform: translateY(0) rotateY(180deg); } }
+.landing-page { padding-block-end: 48px; }
+.landing-nav { display: flex; justify-content: flex-end; padding-block: 24px; }
+.landing-stage { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 80px; min-block-size: 440px; padding-block: 48px; }
+.landing-copy h1 { text-wrap: balance; font-size: 80px; }
+.landing-copy p { margin-block-start: 24px; font-size: 20px; }
+.landing-deck { display: grid; inline-size: 100%; max-inline-size: 380px; justify-self: center; padding-inline: 48px; }
+.landing-deck .talisman-card { grid-area: 1 / 1; pointer-events: none; }
+.landing-deck .talisman-card:first-child { transform: rotate(-14deg) translateX(-28px); background: var(--irewak-ink-dark-muted); }
+.landing-deck .talisman-card:nth-child(2) { transform: rotate(12deg) translateX(28px); background: var(--irewak-brand-basalt); }
+.landing-deck .talisman-number { font-size: 64px; font-weight: var(--irewak-weight-display); }
+.play-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding-block: 32px; }
+.play-modes section { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.play-modes h2 { font-size: 28px; font-family: var(--irewak-font-heading); font-weight: var(--irewak-weight-heading); }
+.play-modes a { margin-block-start: 12px; }
+.about-page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 80px; }
+.about-page > a, .about-page > h1, .about-page > p { grid-column: 1 / -1; justify-self: center; }
+.about-page > h1 + p { margin-block-start: -32px; font-size: 20px; }
+.about-page section { min-inline-size: 0; }
+.about-page h2 { font-size: 32px; font-family: var(--irewak-font-heading); font-weight: var(--irewak-weight-heading); margin-inline: auto; }
+.about-page ol { list-style-position: inside; padding-inline-start: 0; }
+.about-page li { overflow-wrap: anywhere; }
+.about-page article { margin-block-start: 16px; }
+@media (max-width: 1023px) {
+  .game-table { grid-template-columns: 180px minmax(0, 1fr); gap: 32px; }
+  .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card-grid--ordered { grid-template-columns: minmax(0, 200px); }
+  .landing-stage { gap: 32px; }
+  .landing-copy h1 { font-size: 64px; }
+  .local-setup, .room-setup, .about-page { column-gap: 40px; }
+}
+@media (max-width: 767px) {
+  .app-shell { padding: 16px 20px 0; gap: 32px; }
+  .app-title { font-size: 24px; }
+  .setup-intro h1, h1.setup-intro, .join-form h1 { font-size: 40px; }
+  .local-setup, .room-setup, .join-form, .lobby-layout, .about-page { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .local-setup, .room-setup { padding-block: 8px 32px; }
+  .join-form { padding-block: 16px; }
+  .room-options fieldset:not(.pack-picker) > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .local-setup > .pack-picker { order: 2; }
+  .local-setup > .player-setup { order: 3; }
+  .game-table { display: flex; flex-direction: column; gap: 24px; padding-block: 0 24px; }
+  .turn-rail { position: static; inline-size: 100%; gap: 8px; }
+  .turn-rail header { gap: 4px; }
+  .turn-rail > .turn-pack, .turn-rail > button { display: none; }
+  .mobile-end { display: inline-flex; margin-block-start: 24px; }
+  .game-table::after { content: ''; }
+  .play-area { inline-size: 100%; }
+  .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .card-grid--ordered { grid-template-columns: minmax(0, 180px); }
+  .talisman-number { font-size: 28px; }
+  .prompt-card { min-block-size: 280px; padding: 32px 24px; font-size: 28px; }
+  .card-flip-back { min-block-size: 280px; }
+  .landing-stage { grid-template-columns: 1fr; gap: 40px; padding-block: 24px 32px; }
+  .landing-copy h1 { font-size: 48px; }
+  .landing-deck { max-inline-size: 180px; padding-inline: 28px; }
+  .landing-deck .talisman-number { font-size: 40px; }
+  .play-modes { grid-template-columns: 1fr; gap: 40px; padding-block: 24px; }
+  .play-modes h2 { font-size: 24px; }
+  .site-footer { gap: 8px; }
+  .about-page { padding-block: 24px; }
+  .about-page > h1 + p { margin-block-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-flip { animation: none; transform: none; }
+  .card-flip-back { display: none; }
+  .prompt-card { transform: none; }
+  .talisman-card:not(:disabled):hover, .talisman-card:active, .talisman-card--picked { transform: none; }
+}

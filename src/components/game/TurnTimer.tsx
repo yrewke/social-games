@@ -16,8 +16,9 @@ export function TurnTimer({ deadline }: { deadline: number }) {
   const ss = String(left % 60).padStart(2, '0');
 
   return (
-    <p className={`text-sm ${left === 0 ? 'text-red-500' : 'text-ink-muted'}`} dir="ltr">
-      {left === 0 ? t('timeUp') : `${mm}:${ss}`}
+    <p role={left === 0 ? 'status' : 'timer'} className={`turn-timer text-sm ${left === 0 ? 'text-red-500' : 'text-ink-muted'}`}>
+      <span>{left === 0 ? t('timeUp') : t('turnTimer')}</span>
+      {left > 0 && <span dir="ltr">{mm}:{ss}</span>}
     </p>
   );
 }

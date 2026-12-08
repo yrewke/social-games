@@ -7,16 +7,16 @@ import { QuietButton } from '../ui/QuietButton';
 export function AppShell({ children }: { children: ReactNode }) {
   const { t, lang, setLang } = useLang();
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col gap-8 px-4 py-6">
-      <header className="flex items-center justify-between">
-        <span className="font-heading text-[1.75rem] font-bold">{t('appName')}</span>
+    <div className="app-shell">
+      <header className="app-header">
+        <a href={lang === 'ar' ? '/' : '/en/'} className="app-title">{t('appName')}</a>
         <QuietButton onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}>{t('switchLang')}</QuietButton>
       </header>
-      <main className="flex flex-1 flex-col">{children}</main>
-      <footer className="flex items-center gap-2 text-xs text-ink-muted" dir="ltr">
-        <img src={logo.src} alt="IREWAK" width={20} height={20} />
+      <main id="main" className="app-main">{children}</main>
+      <footer className="site-footer" dir="ltr">
+        <img src={logo.src} alt="IREWAK" width={32} height={32} />
         {t('credit')}
-        <a href={lang === 'ar' ? '/about/' : '/en/about/'} className="ms-auto">{t('about')}</a>
+        <a href={lang === 'ar' ? '/about/' : '/en/about/'}>{t('about')}</a>
       </footer>
     </div>
   );

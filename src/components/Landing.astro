@@ -1,39 +1,29 @@
 ---
 // One landing, two languages. Each language is its own static page so search
-// engines index both; copy lives here, not in the React islands.
+// engines index both; shared copy lives in i18n/strings.ts.
 interface Props {
   lang: 'ar' | 'en';
 }
 
 const { lang } = Astro.props;
+import { strings } from '../i18n/strings';
+const ui = strings[lang];
 
-const copy = {
-  ar: {
-    name: 'ألعاب اجتماعية',
-    lead: 'لعبة أسئلة للأصدقاء. يقلب كل لاعب بطاقة في دوره، ويتحاور الجميع.',
-    create: 'أنشئ غرفة',
-    onePhone: 'العب على هاتف واحد',
-    about: { label: 'عن اللعبة ومصادر الأسئلة', href: '/about/' },
-    other: { label: 'English', href: '/en/' },
-  },
-  en: {
-    name: 'Social Games',
-    lead: 'A question game for friends. Each player turns a card on their turn, and everyone talks.',
-    create: 'Create room',
-    onePhone: 'Play on one phone',
-    about: { label: 'About the game and its questions', href: '/en/about/' },
-    other: { label: 'العربية', href: '/' },
-  },
-}[lang];
+const other = { label: ui.switchLang, href: lang === 'ar' ? '/en/' : '/' };
 ---
 
-<main class="irewak-shell irewak-section irewak-stack">
-  <a href={copy.other.href} hreflang={lang === 'ar' ? 'en' : 'ar'} class="self-end text-sm">{copy.other.label}</a>
-  <h1>{copy.name}</h1>
-  <p>{copy.lead}</p>
-  <div class="irewak-cluster">
-    <a href="/room/" class="irewak-action irewak-action--horizontal irewak-action--attention">{copy.create}</a>
-    <a href="/play/">{copy.onePhone}</a>
+<main class="landing-page irewak-shell" id="main">
+  <nav class="landing-nav"><a href={other.href} hreflang={lang === 'ar' ? 'en' : 'ar'}>{other.label}</a></nav>
+  <div class="landing-stage">
+    <div class="landing-copy"><h1>{ui.appName}</h1><p>{ui.landingLead}</p></div>
+    <div class="landing-deck" aria-hidden="true">
+      <div class="talisman-card"><span class="talisman-number">3</span></div>
+      <div class="talisman-card"><span class="talisman-number">2</span></div>
+      <div class="talisman-card"><span class="talisman-number">1</span></div>
+    </div>
   </div>
-  <a href={copy.about.href} class="text-sm">{copy.about.label}</a>
+  <div class="play-modes">
+    <section><h2>{ui.apart}</h2><p>{ui.onlineHelp}</p><a href="/room/" class="irewak-action irewak-action--horizontal irewak-action--attention">{ui.createRoom}</a></section>
+    <section><h2>{ui.together}</h2><p>{ui.localHelp}</p><a href="/play/">{ui.onePhone}</a></section>
+  </div>
 </main>

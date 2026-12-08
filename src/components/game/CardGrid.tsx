@@ -1,4 +1,5 @@
 import type { Question } from '../../game/engine';
+import { useState } from 'react';
 import { useLang } from '../../i18n/LangContext';
 
 interface Props {
@@ -16,9 +17,11 @@ interface Props {
 /** Numbered face-down cards. Used cards stay in place so numbers never shift. */
 export function CardGrid({ deck, used, playable, nextOnly, disabled = false, onPick }: Props) {
   const { t } = useLang();
+  const [picked, setPicked] = useState<string | null>(null);
   return (
-    <ol className="grid grid-cols-4 gap-3">
+    <ol className={`card-grid ${nextOnly ? 'card-grid--ordered' : ''}`}>
       {deck.map((q, i) => {
+        if (nextOnly && q.id !== nextOnly) return null;
         const isUsed = used.includes(q.id);
         const locked = disabled || isUsed || !playable.has(q.id) || (nextOnly !== undefined && nextOnly !== q.id);
         return (
@@ -27,12 +30,11 @@ export function CardGrid({ deck, used, playable, nextOnly, disabled = false, onP
               type="button"
               disabled={locked}
               aria-label={`${t('card')} ${i + 1}`}
-              onClick={() => onPick(q.id)}
-              className={`grid aspect-[3/4] w-full cursor-pointer place-items-center rounded-md font-heading text-[1.75rem] font-bold
-                transition-transform duration-(--irewak-motion-press) active:scale-95 disabled:cursor-not-allowed
-                ${isUsed ? 'bg-surface-subtle text-transparent' : 'bg-action text-action-ink disabled:opacity-55'}`}
+              aria-current={nextOnly === q.id ? 'step' : undefined}
+              onClick={() => { setPicked(q.id); onPick(q.id); }}
+              className={`talisman-card ${picked === q.id ? 'talisman-card--picked' : ''} ${isUsed ? 'talisman-card--used' : ''} ${nextOnly === q.id ? 'talisman-card--next' : ''}`}
             >
-              {isUsed ? '' : i + 1}
+              <span className="talisman-number">{isUsed ? '' : i + 1}</span>
             </button>
           </li>
         );

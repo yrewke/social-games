@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import logo from '../assets/brand/irewak-logo.svg';
+import { strings } from '../i18n/strings';
 
 interface Props {
   title: string;
@@ -29,8 +31,16 @@ const { title, description, lang = 'ar', noindex = false, alternates = {} } = As
     <script is:inline>
       document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     </script>
+    {!noindex && <script is:inline define:vars={{ lang }}>
+      try { localStorage.setItem('qgames.lang', lang); } catch {}
+    </script>}
   </head>
   <body>
     <slot />
+    {!noindex && <footer class="site-footer static-footer" dir="ltr">
+      <img src={logo.src} alt="IREWAK" width={32} height={32} />
+      <span>{strings[lang].credit}</span>
+      <a href={lang === 'ar' ? '/about/' : '/en/about/'}>{strings[lang].about}</a>
+    </footer>}
   </body>
 </html>

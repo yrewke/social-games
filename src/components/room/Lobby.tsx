@@ -16,11 +16,11 @@ interface Props {
 export function Lobby({ roomName, link, players, me, onStart }: Props) {
   const { t } = useLang();
   return (
-    <section className="flex flex-col gap-8">
+    <section className="lobby-layout">
       {roomName && <h2 className="font-heading text-[2rem] font-bold">{roomName}</h2>}
       <InviteLink url={link} title={roomName || t('appName')} />
       <PlayerList players={players} me={me} />
-      <div className="flex flex-col items-start gap-2">
+      <div className="lobby-start flex flex-col items-center gap-2">
         <StoneButton tone="attention" disabled={players.length < 2} onClick={onStart}>{t('start')}</StoneButton>
         {players.length < 2 && <p className="text-sm text-ink-muted">{t('waitingPlayers')}</p>}
       </div>

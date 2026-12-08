@@ -2,6 +2,7 @@
 // About page: how to play, where the questions come from, and credits.
 // Pack sources are read from the packs themselves, so a new pack lists itself.
 import { PACKS } from '../content/packs';
+import { strings } from '../i18n/strings';
 
 interface Props {
   lang: 'ar' | 'en';
@@ -39,7 +40,6 @@ const copy = {
       ['خطّا Somar Sans وSomar Rounded من Baianat.', 'https://www.behance.net/gallery/113169369/Somar-Sans-Typeface'],
       ['الكود مفتوح المصدر برخصة MIT.', 'https://github.com/yrewke/social-games'],
     ],
-    by: 'صنعها أحمد مدوي تحت هوية إرواك.',
     back: 'العودة إلى الصفحة الرئيسية',
   },
   en: {
@@ -70,13 +70,12 @@ const copy = {
       ['Somar Sans and Somar Rounded typefaces by Baianat.', 'https://www.behance.net/gallery/113169369/Somar-Sans-Typeface'],
       ['The code is open source under the MIT License.', 'https://github.com/yrewke/social-games'],
     ],
-    by: 'Built by Ahmed Modwi under IREWAK.',
     back: 'Back to home',
   },
 }[lang];
 ---
 
-<main class="irewak-shell irewak-section irewak-stack">
+<main id="main" class="about-page irewak-shell irewak-section irewak-stack">
   <a href={home} class="self-start text-sm">{copy.back}</a>
   <h1>{copy.title}</h1>
   <p>{copy.lead}</p>
@@ -86,6 +85,7 @@ const copy = {
     <ol class="irewak-stack list-decimal ps-6">
       {copy.how.map((step) => <li>{step}</li>)}
     </ol>
+    <p>{strings[lang].skipVoteHelp}</p>
     <h3>{copy.oneTitle}</h3>
     <p>{copy.one}</p>
   </section>
@@ -118,6 +118,5 @@ const copy = {
     <ul class="irewak-stack">
       {copy.credits.map(([text, href]) => <li><a href={href} rel="noopener">{text}</a></li>)}
     </ul>
-    <p class="text-sm">{copy.by}</p>
   </section>
 </main>

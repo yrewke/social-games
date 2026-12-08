@@ -1,8 +1,9 @@
 ---
 import RoomApp from '../components/RoomApp';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { strings } from '../i18n/strings';
 ---
 
 <BaseLayout title="Social Games — Room" noindex>
-  <RoomApp client:only="react" />
+  <RoomApp client:only="react"><p slot="fallback" role="status" class="status-screen">{strings.ar.loading}</p></RoomApp>
 </BaseLayout>

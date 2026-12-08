@@ -14,11 +14,14 @@ export function RoomView({ roomId, uid }: { roomId: string; uid: string }) {
 
   if (r.status === 'loading') return <StatusMessage>{t('loading')}</StatusMessage>;
   if (r.status === 'notFound') return <StatusMessage action={{ label: t('newRoom'), href: '/room/' }}>{t('roomNotFound')}</StatusMessage>;
-  if (r.status === 'error') return <StatusMessage tone="error">{t('somethingWrong')}</StatusMessage>;
+  if (r.status === 'error') return <StatusMessage tone="error" action={{ label: t('retry'), onClick: () => location.reload() }}>{t('somethingWrong')}</StatusMessage>;
   if (r.status === 'requested') return <StatusMessage>{t('requestSent')}</StatusMessage>;
-  if (r.status === 'outsider') return <JoinForm onJoin={r.join} />;
+  if (r.status === 'outsider') return <><JoinForm onJoin={r.join} />{r.error && <p role="alert" className="text-red-500">{t('somethingWrong')}</p>}</>;
 
   const room = r.room!;
+  if (room.phase !== 'lobby' && !r.game.state) return r.error
+    ? <StatusMessage tone="error" action={{ label: t('retry'), onClick: () => location.reload() }}>{t('somethingWrong')}</StatusMessage>
+    : <StatusMessage>{t('loading')}</StatusMessage>;
   const players = room.order.map((id) => ({ id, name: room.members[id], avatar: room.avatars?.[id] }));
 
   return (

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import type { Player } from '../../game/engine';
 import { useLang } from '../../i18n/LangContext';
 import { StoneButton } from '../ui/StoneButton';
@@ -25,27 +25,27 @@ export function PlayerSetup({ onStart }: Props) {
   };
 
   return (
-    <section className="flex flex-col gap-8">
+    <section className="player-setup">
       <form className="flex items-end gap-3" onSubmit={(e) => { e.preventDefault(); add(); }}>
         <TextField className="flex-1" label={t('playerName')} value={name} maxLength={MAX_NAME} onChange={(e) => setName(e.target.value)} autoComplete="off" />
         <StoneButton type="submit" shape="compact" disabled={!name.trim()}>{t('add')}</StoneButton>
       </form>
 
       {players.length > 0 && (
-        <ul className="flex flex-wrap gap-2">
+        <ul aria-live="polite" className="flex flex-wrap justify-center gap-2">
           {players.map((p) => (
             <li key={p.id} className="flex items-center gap-1 rounded-full bg-surface-subtle ps-4 pe-1">
               {p.name}
               <button type="button" aria-label={`${t('remove')} ${p.name}`} className="grid min-h-11 min-w-11 cursor-pointer place-items-center text-ink-muted"
                 onClick={() => setPlayers((all) => all.filter((x) => x.id !== p.id))}>
-                <X size={16} />
+                <XIcon size={16} />
               </button>
             </li>
           ))}
         </ul>
       )}
 
-      <div className="flex flex-col items-start gap-2">
+      <div className="flex flex-col items-center gap-2">
         <StoneButton tone="attention" disabled={players.length < 2} onClick={() => onStart(players)}>{t('start')}</StoneButton>
         {players.length < 2 && <p className="text-sm text-ink-muted">{t('needTwo')}</p>}
       </div>

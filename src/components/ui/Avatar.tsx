@@ -9,7 +9,7 @@ export function Avatar({ avatar, name, size = 40 }: { avatar?: string; name: str
   const box = { width: size, height: size };
   if (!avatar || broken) {
     return (
-      <span aria-hidden="true" style={box} className="grid shrink-0 place-items-center rounded-full bg-surface-subtle font-bold">
+      <span aria-hidden="true" style={box} className="grid shrink-0 place-items-center rounded-full bg-surface-subtle">
         {name.trim().charAt(0) || '?'}
       </span>
     );

@@ -28,6 +28,7 @@ export interface RoomDoc {
   used: string[];
   revealed: Revealed | null;
   revision: number;
+  skipVotes?: Record<string, boolean>;
   turnSeconds: number; // 0 = no timer
   /** Server time the current turn began; clients add turnSeconds. Never a client clock. */
   turnStartedAt: Timestamp | null;
@@ -61,6 +62,7 @@ export function toState(room: RoomDoc, deck: Question[]): GameState {
     used: room.used,
     revealed: room.revealed,
     revision: room.revision,
+    skipVotes: room.skipVotes ?? {},
   };
 }
 
@@ -90,6 +92,7 @@ export async function createRoom(opts: { uid: string; playerName: string; avatar
     used: [],
     revealed: null,
     revision: 0,
+    skipVotes: {},
     turnSeconds: opts.turnSeconds,
     turnStartedAt: null,
     lastAdmitted: null,
@@ -149,11 +152,15 @@ export async function loadDeck(roomId: string): Promise<Question[]> {
  * Applies one engine action inside a transaction. Returns false when the
  * action no longer applies (someone else moved first), which is not an error.
  */
-export async function applyAction(roomId: string, deck: Question[], action: Action): Promise<boolean> {
+export async function applyAction(roomId: string, deck: Question[], action: Action, expectedTurnStartedAt?: Timestamp | null): Promise<boolean> {
   return runTransaction(db, async (tx) => {
     const snap = await tx.get(roomRef(roomId));
     if (!snap.exists()) return false;
     const room = snap.data() as RoomDoc;
+    // A transaction retry must not apply a vote to a turn that began after the click.
+    if (expectedTurnStartedAt !== undefined && (expectedTurnStartedAt === null
+      ? room.turnStartedAt !== null
+      : !room.turnStartedAt?.isEqual(expectedTurnStartedAt))) return false;
     const before = toState(room, deck);
     const next = reduce(before, action);
     if (next === before) return false;
@@ -167,6 +174,7 @@ export async function applyAction(roomId: string, deck: Question[], action: Acti
       revision: next.revision,
       updatedAt: serverTimestamp(),
     };
+    if (action.type === 'voteSkip' || action.type === 'next' || action.type === 'skipByVote') patch.skipVotes = next.skipVotes ?? {};
     if (next.phase === 'finished') patch.turnStartedAt = null;
     else if (turnBegins(room, next)) patch.turnStartedAt = serverTimestamp();
     if (action.type === 'join') {

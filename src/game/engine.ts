@@ -50,12 +50,15 @@ export interface GameState {
   used: string[];
   revealed: Revealed | null;
   revision: number;
+  skipVotes?: Record<string, boolean>;
 }
 
 export type Action =
   | { type: 'start'; seed: number }
   | { type: 'join'; player: Player }
   | { type: 'reveal'; questionId: string; seed: number }
+  | { type: 'voteSkip'; playerId: string }
+  | { type: 'skipByVote'; playerId: string }
   | { type: 'next' }
   | { type: 'end' };
 
@@ -100,6 +103,10 @@ export const remaining = (s: GameState) =>
 /** The only card an ordered pack allows next, or undefined when any card goes. */
 export const nextOrderedCard = (s: GameState) => (s.ordered ? remaining(s)[0]?.id : undefined);
 
+export const skipVotesRequired = (s: GameState) => Math.floor(s.order.length * 3 / 4) + 1;
+export const skipVoteCount = (s: GameState) => s.order.filter((id) => s.skipVotes?.[id] === true).length;
+export const canSkipByVote = (s: GameState) => skipVoteCount(s) >= skipVotesRequired(s);
+
 /** Returns the same object when an action is not allowed, so callers can detect a no-op. */
 export function reduce(s: GameState, action: Action): GameState {
   const bump = (next: Partial<GameState>): GameState => ({ ...s, ...next, revision: s.revision + 1 });
@@ -123,10 +130,22 @@ export function reduce(s: GameState, action: Action): GameState {
       return bump({ phase: 'revealed', used: [...s.used, action.questionId], revealed: { questionId: action.questionId, playerA: me, playerB: others[0] } });
     }
 
+    case 'voteSkip': {
+      if (!['choosing', 'revealed'].includes(s.phase) || !s.order.includes(action.playerId)) return s;
+      const votes = { ...s.skipVotes };
+      if (votes[action.playerId]) delete votes[action.playerId];
+      else votes[action.playerId] = true;
+      return bump({ skipVotes: votes });
+    }
+
+    case 'skipByVote':
+      if (!s.order.includes(action.playerId) || !canSkipByVote(s)) return s;
+      return reduce(s, { type: 'next' });
+
     case 'next': {
       if (s.phase !== 'revealed' && s.phase !== 'choosing') return s;
       const done = s.phase === 'revealed' && remaining(s).length === 0;
-      return bump({ phase: done ? 'finished' : 'choosing', revealed: null, turn: (s.turn + 1) % s.order.length });
+      return bump({ phase: done ? 'finished' : 'choosing', revealed: null, turn: (s.turn + 1) % s.order.length, skipVotes: {} });
     }
 
     case 'end':

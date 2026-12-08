@@ -33,11 +33,15 @@ export function CreateRoom({ uid, onCreated }: { uid: string; onCreated: (roomId
   };
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+    <form className="room-setup" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); if (!busy && name.trim()) submit(); }}>
+      <h1 className="setup-intro">{t('createTitle')}</h1>
+      <div className="identity-fields">
       <TextField label={t('yourName')} value={name} maxLength={24} required onChange={(e) => setName(e.target.value)} autoComplete="nickname" />
       <AvatarPicker value={avatar} onChange={setAvatar} />
       <TextField label={t('roomName')} value={roomName} maxLength={40} onChange={(e) => setRoomName(e.target.value)} />
+      </div>
 
+      <div className="room-options">
       <PackPicker value={packId} onChange={setPackId} />
 
       <fieldset className="flex flex-col gap-2">
@@ -51,8 +55,9 @@ export function CreateRoom({ uid, onCreated }: { uid: string; onCreated: (roomId
           ))}
         </div>
       </fieldset>
+      </div>
 
-      <StoneButton type="submit" tone="attention" disabled={busy || !name.trim()}>{t('createRoom')}</StoneButton>
+      <div className="setup-submit"><StoneButton type="submit" tone="attention" disabled={busy || !name.trim()}>{busy ? t('working') : t('createRoom')}</StoneButton></div>
       {failed && <p role="alert" className="text-sm text-red-500">{t('somethingWrong')}</p>}
     </form>
   );

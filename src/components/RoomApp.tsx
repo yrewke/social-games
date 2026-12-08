@@ -21,7 +21,7 @@ function Rooms() {
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
-  if (error) return <StatusMessage tone="error">{t('somethingWrong')}</StatusMessage>;
+  if (error) return <StatusMessage tone="error" action={{ label: t('retry'), onClick: () => location.reload() }}>{t('somethingWrong')}</StatusMessage>;
   if (!user) return <StatusMessage>{t('loading')}</StatusMessage>;
   return (
     // Keyed by account so forms pick up a Google name and room hooks re-subscribe.

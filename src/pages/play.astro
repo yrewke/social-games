@@ -1,8 +1,9 @@
 ---
 import LocalGameApp from '../components/LocalGameApp';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { strings } from '../i18n/strings';
 ---
 
 <BaseLayout title="Social Games — Play" noindex>
-  <LocalGameApp client:only="react" />
+  <LocalGameApp client:only="react"><p slot="fallback" role="status" class="status-screen">{strings.ar.loading}</p></LocalGameApp>
 </BaseLayout>

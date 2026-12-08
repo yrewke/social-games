@@ -23,6 +23,8 @@ service cloud.firestore {
       function isMember() { return signedIn() && uid() in room().members; }
       function nextRevision() { return next().revision == room().revision + 1; }
       function currentPlayer() { return room().order[room().turn]; }
+      function votes() { return room().get('skipVotes', {}); }
+      function nextVotes() { return next().get('skipVotes', {}); }
       function avatars() { return room().get('avatars', {}); }
       // Only `who` gets a picture, and it must be a valid one.
       function avatarAddedFor(who) {
@@ -41,12 +43,13 @@ service cloud.firestore {
 
       allow create: if signedIn()
         && next().keys().hasOnly(['name', 'lang', 'packId', 'ordered', 'creator', 'members', 'avatars', 'order', 'turn', 'phase',
-                                  'used', 'revealed', 'revision', 'turnSeconds', 'turnStartedAt', 'lastAdmitted', 'createdAt', 'updatedAt'])
+                                  'used', 'revealed', 'revision', 'skipVotes', 'turnSeconds', 'turnStartedAt', 'lastAdmitted', 'createdAt', 'updatedAt'])
         && next().creator == uid()
         && next().members.keys().hasOnly([uid()]) && validName(next().members[uid()])
         && next().avatars.keys().hasOnly([uid()]) && validAvatar(next().avatars[uid()])
         && next().order == [uid()]
         && next().phase == 'lobby' && next().turn == 0 && next().used == [] && next().revealed == null
+        && next().get('skipVotes', {}) == {}
         && next().revision == 0 && next().turnStartedAt == null && next().lastAdmitted == null
         && next().name is string && next().name.size() <= 40
         && next().lang in ['ar', 'en'] && next().ordered is bool && next().packId is string
@@ -96,13 +99,24 @@ service cloud.firestore {
           && nextRevision() && stamped();
       }
 
-      // The current player moves on, or anyone once the turn has run out.
+      // Each member may change only their own vote for the current turn.
+      function voteSkip() {
+        return isMember() && room().phase in ['choosing', 'revealed']
+          && changed().hasOnly(['skipVotes', 'revision', 'updatedAt'])
+          && nextVotes() is map && nextVotes().diff(votes()).affectedKeys().hasOnly([uid()])
+          && nextVotes().diff(votes()).affectedKeys().hasAll([uid()])
+          && (!(uid() in nextVotes()) || nextVotes()[uid()] == true)
+          && nextRevision() && stamped();
+      }
+
+      // The current player moves on, or any member after expiry or a vote quorum.
       function nextTurn() {
         return isMember() && room().phase in ['choosing', 'revealed'] && next().phase in ['choosing', 'finished']
-          && (uid() == currentPlayer() || turnExpired())
+          && (uid() == currentPlayer() || turnExpired() || votes().size() * 4 > room().members.size() * 3)
           && next().turn == (room().turn + 1) % room().order.size()
           && next().revealed == null
-          && changed().hasOnly(['phase', 'revealed', 'turn', 'revision', 'turnStartedAt', 'updatedAt'])
+          && changed().hasOnly(['phase', 'revealed', 'turn', 'revision', 'turnStartedAt', 'skipVotes', 'updatedAt'])
+          && nextVotes() == {}
           && (next().phase == 'finished' ? next().turnStartedAt == null : turnStampedNow()) && nextRevision() && stamped();
       }
 
@@ -112,7 +126,7 @@ service cloud.firestore {
           && nextRevision() && stamped();
       }
 
-      allow update: if lobbyJoin() || approveJoin() || startGame() || revealCard() || nextTurn() || endGame();
+      allow update: if lobbyJoin() || approveJoin() || startGame() || revealCard() || nextTurn() || voteSkip() || endGame();
       allow delete: if false;
 
       // Immutable question snapshot, written once by the creator with the room.
