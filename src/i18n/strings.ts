@@ -3,8 +3,8 @@ import type { Lang } from '../game/engine';
 // Every UI string, keyed once. Add a key here and both languages must follow,
 // which TypeScript enforces through `satisfies`.
 const en = {
-  appName: 'Social Games',
-  landingLead: 'A card, a question, a conversation. Make time for your friends, wherever you are.',
+  appName: 'Nahn',
+  landingLead: 'Question cards that bring people closer, strangers and old friends alike. Sit together, wherever you are.',
   together: 'In the same place?',
   apart: 'Playing from afar?',
   localHelp: 'Add your names and pass one device around.',
@@ -83,8 +83,8 @@ const en = {
 };
 
 const ar = {
-  appName: 'ألعاب اجتماعية',
-  landingLead: 'بطاقة وسؤال وحديث يجمعكم. خصّص وقتًا لأصدقائك، أينما كنتم.',
+  appName: 'نحنْ',
+  landingLead: 'بطاقات أسئلة تقرّب الناس، غرباءَ كانوا أم أصدقاءَ قدامى. اجلسوا معًا أينما كنتم.',
   together: 'تجتمعون في مكان واحد؟',
   apart: 'تلعبون عن بُعد؟',
   localHelp: 'أضيفوا أسماءكم وتناوبوا على جهاز واحد.',
