@@ -1,4 +1,6 @@
-# Social Games interface
+# Nahn interface
+
+Nahn (Arabic `نحنْ`) was named Social Games until December 2026. The layout below is the shipped interface; the new brand direction (sukun, circle of seated people, IREWAK stone/sunlight/cream) is still a concept and lives outside the repo in `design/nahn/`.
 
 ## Context and initial critique
 

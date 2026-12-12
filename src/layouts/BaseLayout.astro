@@ -24,6 +24,7 @@ const { title, description, lang = 'ar', noindex = false, alternates = {} } = As
     {description && <meta name="description" content={description} />}
     {description && <meta property="og:description" content={description} />}
     <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={strings[lang].appName} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_AR' : 'en_US'} />
     {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={href} />)}
     {noindex && <meta name="robots" content="noindex" />}

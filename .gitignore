@@ -13,5 +13,5 @@ firebase-debug.*.log
 
 .talismans/
 
-# React Native app: its own repository (yrewke/social-games-native)
+# React Native app: its own repository (yrewke/nahn-native)
 native/

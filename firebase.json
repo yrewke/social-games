@@ -9,7 +9,7 @@
     "providers": {
       "anonymous": true,
       "googleSignIn": {
-        "oAuthBrandDisplayName": "Social Games",
+        "oAuthBrandDisplayName": "Nahn",
         "supportEmail": "yrewke@gmail.com",
         "authorizedRedirectUris": [
           "https://q-games-9f8a2.firebaseapp.com/__/auth/handler"
